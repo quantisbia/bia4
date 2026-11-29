@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
 
   // Monta CSV com BOM (para Excel reconhecer UTF-8)
   const headers = [
-    "nome", "email", "instituicao", "atuacao",
+    "nome", "email", "celular", "instituicao", "atuacao",
     "recurso_id", "recurso_titulo",
     "downloads", "primeiro_download", "ultimo_download",
     "opt_in_marketing",
@@ -74,6 +74,7 @@ export async function GET(req: NextRequest) {
   const rows = leads.map((l) => [
     l.name,
     l.email,
+    l.phone ?? "",
     l.institution,
     l.role ?? "",
     l.resourceId,

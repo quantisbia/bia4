@@ -516,6 +516,17 @@ export default function AcademyLandingPage() {
                   <p className="text-xs text-gray-500 mt-3">
                     Inscrição e pagamento pelo Asaas, em página separada. Este curso é vendido à parte da BIA Academy online.
                   </p>
+                  {course.ebook && (
+                    <a
+                      href={course.ebook.href}
+                      onClick={() => trackEvent("course_ebook_clicked", { course: course.id })}
+                      className="mt-5 inline-flex items-center gap-2 self-start rounded-xl border border-emerald-400/40 bg-emerald-500/[0.08] hover:bg-emerald-500/[0.15] text-emerald-100 text-sm font-semibold px-4 py-2.5"
+                      data-testid={`academy-course-ebook-link-${course.id}`}
+                    >
+                      <FileText className="w-4 h-4" />
+                      {course.ebook.label}
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -877,37 +888,86 @@ export default function AcademyLandingPage() {
         </section>
       )}
 
-      {/* ── E-books open-access (se houver no futuro) ──────────── */}
+      {/* ── R51 · E-books gratuitos: download liberado depois do formulário ── */}
       {FEATURED_EBOOKS.length > 0 && (
         <section
           id="ebooks-open"
-          className="py-10 px-4 sm:px-6"
+          className="py-12 sm:py-16 px-4 sm:px-6"
           data-testid="academy-section-ebooks-open"
         >
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-lg font-semibold text-center text-gray-300 mb-6">
-              Materiais gratuitos
-            </h3>
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-200 text-xs font-semibold mb-4">
+                <Gift className="w-3.5 h-3.5" /> E-book gratuito
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3">Materiais gratuitos</h2>
+              <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+                Preencha um formulário rápido e o download do PDF começa em seguida.
+              </p>
+            </div>
+
+            <div className="space-y-6">
               {FEATURED_EBOOKS.map((eb) => (
-                <div
+                <article
                   key={eb.id}
-                  className="rounded-xl border border-white/10 p-4 bg-white/[0.02]"
+                  className="overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/[0.06] via-violet-500/[0.04] to-transparent"
+                  data-testid={`ebook-open-card-${eb.id}`}
                 >
-                  <h4 className="font-semibold mb-2">{eb.title}</h4>
-                  <BrindeDownloadGate
-                    resourceId={eb.id}
-                    resourceTitle={eb.title}
-                    pdfUrl={eb.pdfUrl}
-                    pages={eb.pages}
-                    sizeMb={eb.sizeMb}
-                    buttonLabel="Baixar grátis"
-                    testIdPrefix={`ebook-${eb.id}`}
-                    onDownloaded={() =>
-                      trackEvent("ebook_download_clicked", { id: eb.id })
-                    }
-                  />
-                </div>
+                  <div className="grid md:grid-cols-[280px_1fr]">
+                    {eb.coverUrl && (
+                      <div className="p-5 sm:p-6 md:pr-0 flex items-start justify-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={eb.coverUrl}
+                          alt={`Capa — ${eb.title}`}
+                          loading="lazy"
+                          className="w-full max-w-[240px] h-auto rounded-xl shadow-2xl shadow-black/40"
+                        />
+                      </div>
+                    )}
+                    <div className="p-6 sm:p-8">
+                      <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-semibold uppercase tracking-wide">
+                          E-book
+                        </span>
+                        <span className="text-violet-300">{eb.category}</span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl font-bold leading-tight mb-1">{eb.title}</h3>
+                      {eb.subtitle && <p className="text-sm text-gray-400 italic mb-3">{eb.subtitle}</p>}
+                      <p className="text-xs text-gray-500 mb-4">
+                        {eb.authors.join(" · ")} · {eb.pages} páginas · {eb.sizeMb} MB · PDF
+                      </p>
+                      <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                        {eb.abstract.slice(0, 330)}
+                        {eb.abstract.length > 330 ? "…" : ""}
+                      </p>
+                      {eb.audience && (
+                        <p className="text-xs text-gray-400 leading-relaxed mb-5">
+                          <strong className="text-gray-200">Para quem é:</strong> {eb.audience}.
+                        </p>
+                      )}
+                      <BrindeDownloadGate
+                        resourceId={eb.id}
+                        resourceTitle={eb.title}
+                        pdfUrl={eb.pdfUrl}
+                        pages={eb.pages}
+                        sizeMb={eb.sizeMb}
+                        buttonLabel="Baixar e-book gratuito"
+                        testIdPrefix={`ebook-${eb.id}`}
+                        requirePhone={eb.requiresPhone === true}
+                        onDownloaded={() =>
+                          trackEvent("ebook_download_clicked", { id: eb.id })
+                        }
+                      />
+                      <p className="text-[11px] text-gray-500 mt-3">
+                        {eb.requiresPhone
+                          ? "Para liberar o download, informe nome, celular, e-mail e empresa."
+                          : "Para liberar o download, informe nome, e-mail e instituição."}{" "}
+                        Alunos da BIA Academy encontram este e-book na Biblioteca.
+                      </p>
+                    </div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>

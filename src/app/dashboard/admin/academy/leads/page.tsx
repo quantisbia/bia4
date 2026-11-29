@@ -244,6 +244,7 @@ export default async function LibraryLeadsAdminPage({
               <tr className="text-left text-[11px] uppercase tracking-wider text-gray-500 border-b border-white/5">
                 <th className="px-4 py-3 font-medium">Nome</th>
                 <th className="px-4 py-3 font-medium">E-mail</th>
+                <th className="px-4 py-3 font-medium">Celular</th>
                 <th className="px-4 py-3 font-medium">Instituição</th>
                 <th className="px-4 py-3 font-medium">Atuação</th>
                 <th className="px-4 py-3 font-medium">Recurso</th>
@@ -255,7 +256,7 @@ export default async function LibraryLeadsAdminPage({
             <tbody>
               {leads.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-gray-500 italic">
+                  <td colSpan={9} className="px-4 py-10 text-center text-sm text-gray-500 italic">
                     {search || resource
                       ? "Nenhum lead corresponde aos filtros."
                       : "Nenhum lead ainda. Compartilhe o link do brinde para capturar os primeiros!"}
@@ -274,6 +275,7 @@ export default async function LibraryLeadsAdminPage({
                         {l.email}
                       </a>
                     </td>
+                    <td className="px-4 py-3 text-gray-300 whitespace-nowrap">{l.phone ?? "—"}</td>
                     <td className="px-4 py-3 text-gray-300">{l.institution}</td>
                     <td className="px-4 py-3 text-gray-400 text-xs">{l.role ?? "—"}</td>
                     <td className="px-4 py-3 text-xs">

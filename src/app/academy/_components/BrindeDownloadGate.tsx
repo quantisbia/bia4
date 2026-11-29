@@ -34,6 +34,8 @@ interface Props {
   /** Opcional: callback para disparar analytics quando o download acontece */
   onDownloaded?: () => void
   testIdPrefix?: string
+  /** R51 · Pede também o celular (campo obrigatório) */
+  requirePhone?: boolean
 }
 
 const ROLE_OPTIONS = [
@@ -55,6 +57,7 @@ export function BrindeDownloadGate({
   buttonLabel = "Baixar PDF gratuito",
   onDownloaded,
   testIdPrefix = "brinde",
+  requirePhone = false,
 }: Props) {
   const [open, setOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -124,6 +127,7 @@ export function BrindeDownloadGate({
       resourceId,
       name:        String(fd.get("name") ?? "").trim(),
       email:       String(fd.get("email") ?? "").trim().toLowerCase(),
+      phone:       String(fd.get("phone") ?? "").trim() || null,
       institution: String(fd.get("institution") ?? "").trim(),
       role:        String(fd.get("role") ?? "") || null,
       consentMarketing: fd.get("consent") === "on",
@@ -137,6 +141,10 @@ export function BrindeDownloadGate({
     if (payload.name.length < 2)        { setError("Informe seu nome completo.");  setSubmitting(false); return }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) {
       setError("E-mail inválido."); setSubmitting(false); return
+    }
+    if (requirePhone) {
+      const digits = (payload.phone ?? "").replace(/\D/g, "")
+      if (digits.length < 10 || digits.length > 13) { setError("Informe um celular válido, com DDD."); setSubmitting(false); return }
     }
     if (payload.institution.length < 2) { setError("Informe sua instituição."); setSubmitting(false); return }
 
@@ -298,6 +306,27 @@ export function BrindeDownloadGate({
                     data-testid={`${testIdPrefix}-input-email`}
                   />
                 </div>
+
+                {/* Celular (R51) — só nos materiais que pedem */}
+                {requirePhone && (
+                  <div>
+                    <label htmlFor="brinde-phone" className="block text-xs font-medium text-gray-300 mb-1.5">
+                      Celular / WhatsApp <span className="text-rose-400">*</span>
+                    </label>
+                    <input
+                      id="brinde-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      maxLength={30}
+                      className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 focus:border-fuchsia-500/60 focus:bg-white/[0.07] text-sm text-white placeholder-gray-600 outline-none transition-colors"
+                      placeholder="Ex: (11) 91234-5678"
+                      data-testid={`${testIdPrefix}-input-phone`}
+                    />
+                  </div>
+                )}
 
                 {/* Instituição */}
                 <div>

@@ -819,6 +819,7 @@ model LibraryLead {
   resourceTitle   String   // snapshot do título no momento do download
   name            String
   email           String
+  phone           String?  // celular/WhatsApp (R51) — pedido só nos materiais com requiresPhone
   institution     String
   role            String?  // "pesquisador" | "docente" | "aluno" | "profissional" | "outro"
   consentMarketing Boolean @default(false)

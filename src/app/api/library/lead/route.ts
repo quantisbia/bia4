@@ -32,6 +32,7 @@ const bodySchema = z.object({
   name:             z.string().trim().min(2, "Nome muito curto").max(120),
   email:            z.string().trim().toLowerCase().email("E-mail inválido").max(200),
   institution:      z.string().trim().min(2, "Instituição muito curta").max(200),
+  phone:            z.string().trim().max(30).optional().nullable(),
   role:             z.string().trim().max(50).optional().nullable(),
   consentMarketing: z.boolean().optional().default(false),
   referrer:         z.string().max(500).optional().nullable(),
@@ -64,6 +65,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Recurso não é open-access" }, { status: 403 })
   }
 
+  // R51 · Celular: obrigatório nos materiais com requiresPhone; se vier, precisa ter DDD.
+  const phone = (data.phone ?? "").trim()
+  const phoneDigits = phone.replace(/\D/g, "")
+  if ((wp.requiresPhone || phone) && (phoneDigits.length < 10 || phoneDigits.length > 13)) {
+    return NextResponse.json({ error: "Informe um celular válido, com DDD." }, { status: 400 })
+  }
+
   // Metadados leves (sem IP)
   const userAgent = req.headers.get("user-agent")?.slice(0, 500) ?? null
 
@@ -81,6 +89,7 @@ export async function POST(req: NextRequest) {
         name:             data.name,
         email:            data.email,
         institution:      data.institution,
+        phone:            phone || null,
         role:             data.role ?? null,
         consentMarketing: data.consentMarketing,
         userAgent,
@@ -93,6 +102,8 @@ export async function POST(req: NextRequest) {
         // Atualiza os dados mais recentes (caso o lead tenha mudado de nome/instituição)
         name:             data.name,
         institution:      data.institution,
+        // Só grava o celular quando ele veio; nunca apaga um já informado
+        phone:            phone || undefined,
         role:             data.role ?? null,
         // Só eleva consent para true, nunca rebaixa (opt-in LGPD)
         consentMarketing: data.consentMarketing ? true : undefined,

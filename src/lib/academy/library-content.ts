@@ -71,6 +71,12 @@ export interface QuantisWhitePaper {
    * e o arquivo físico NÃO fica em /public (fica em /private-library).
    */
   restrictedToStudents?: boolean
+  /**
+   * R51 · Se true, o formulário de download deste material também pede o celular
+   * (campo obrigatório). Só faz sentido em materiais open-access, que passam pelo
+   * formulário de /api/library/lead.
+   */
+  requiresPhone?: boolean
   /** Citação formatada no padrão da Quantis */
   citation: string
   /** Patente relacionada (opcional) — ex: "BR102021019538-0A" */
@@ -117,6 +123,50 @@ export const QUANTIS_WHITE_PAPERS: QuantisWhitePaper[] = [
       "Leichtweis, K.; Guarnier, L. QMatrix: Agregação de esferoides em células com baixa produção de matriz extracelular. " +
       "Quantis Biotechnology, White Paper técnico, Outubro de 2026, 13p.",
     relatedPatent: "BR102021019538-0A",
+  },
+  {
+    // R51 · E-book do curso Beyond Collagen. Download aberto a qualquer pessoa,
+    // liberado depois do formulário (nome, celular, e-mail e empresa). Para os
+    // alunos da Academy aparece na biblioteca, com download direto.
+    id: "ebook-alem-do-colageno-2026",
+    kind: "ebook",
+    title: "Além do Colágeno: O Futuro da Estética Regenerativa",
+    subtitle:
+      "Matriz extracelular, mecanobiologia, envelhecimento cutâneo e a próxima geração de biomateriais para a estética e a indústria cosmética",
+    authors: ["Dra. Janaína Dernowsek, PhD"],
+    year: 2026,
+    category: "Estética Regenerativa · Matriz Extracelular",
+    audience:
+      "Dermatologistas, médicos estetas, cirurgiões plásticos, farmacêuticos estetas, biomédicos, formuladores cosméticos e pesquisadores de biomateriais",
+    abstract:
+      "E-book técnico de 26 páginas (Vol. 03 da linha editorial Quantis) sobre matriz extracelular, mecanobiologia e envelhecimento cutâneo aplicados à estética e à indústria cosmética. " +
+      "Em 14 capítulos e quatro partes, o material percorre: a biologia fundamental da pele (a pele além da barreira física, a matriz extracelular como microambiente celular, " +
+      "o que muda no envelhecimento e como as células sentem a rigidez do tecido); uma análise crítica das tecnologias atuais (cicatrização, regeneração e rejuvenescimento, " +
+      "bioestimuladores de colágeno, os riscos de estimular demais e os limites do ácido hialurônico isolado); a nova geração da estética e dos cosméticos " +
+      "(reconstrução do microambiente, cosméticos biomiméticos, lições da medicina regenerativa e pele humana 3D como ferramenta para a indústria); " +
+      "e o caminho da ciência ao mercado (como comprovar a remodelação fisiológica de um biomaterial, segurança, marco regulatório e oportunidades). " +
+      "Inclui estudos de caso da literatura, tabelas comparativas e referências selecionadas.",
+    keywords: [
+      "matriz extracelular",
+      "mecanobiologia",
+      "envelhecimento cutâneo",
+      "bioestimuladores de colágeno",
+      "ácido hialurônico",
+      "cosméticos biomiméticos",
+      "pele humana 3D",
+      "estética regenerativa",
+      "biomateriais",
+    ],
+    pdfUrl: "/library/ebook-alem-do-colageno-estetica-regenerativa-2026.pdf",
+    coverUrl: "/library/ebook-assets/cover-alem-do-colageno-2026.jpg",
+    pages: 26,
+    sizeMb: 1.83,
+    language: "pt-BR",
+    openAccess: true,
+    requiresPhone: true,
+    citation:
+      "Dernowsek, J. Além do Colágeno: O Futuro da Estética Regenerativa. " +
+      "Quantis Biotechnology / BIA Academy, E-book técnico, Vol. 03, 1ª ed., 2026/2027, 26p.",
   },
   {
     // R34.2 · E-book técnico Vol. 02 (substitui o documento institucional da

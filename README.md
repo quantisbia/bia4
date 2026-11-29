@@ -211,6 +211,14 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ## 🗓 Changelog Recente
 
+### R51 — E-book gratuito "Além do Colágeno" com formulário de download (2026-11-29)
+- **O que entrou:** o e-book *Além do Colágeno: O Futuro da Estética Regenerativa* (26 páginas, PDF convertido do Word enviado pela Janaina) em `/academy`, na seção "Materiais gratuitos" (`#ebooks-open`), com capa, resumo e botão "Baixar e-book gratuito". A seção do curso Beyond Collagen ganhou um atalho para ele.
+- **Formulário antes do download:** nome, celular, e-mail e empresa (campos obrigatórios), mais atuação e aceite de comunicações (opcionais). É o `BrindeDownloadGate` já usado no white paper QMatrix, agora com a opção `requirePhone`; o QMatrix continua sem pedir celular.
+- **Alunos:** o e-book aparece na Biblioteca da Academy (`/academy/library`, aba de white papers) com download direto, sem formulário.
+- **Banco:** nova coluna opcional `phone` em `library_leads` (migration `20261129000001_r51_library_lead_phone`). O celular aparece na tela de leads do admin e no CSV exportado.
+- **Limite conhecido:** o PDF fica em `/public/library`, como o do QMatrix. O formulário é o caminho da página; quem tiver o endereço direto do arquivo baixa sem preencher.
+- **Testes:** `tests/r51_ebook_alem_do_colageno.test.ts`.
+
 ### R50 — Curso presencial Beyond Collagen na página da Academy (2026-11-29)
 - **O que entrou:** seção do curso em `/academy`, logo depois do topo da página e antes de "O que está incluído na sua matrícula": arte de divulgação, datas (28 e 29 de janeiro de 2027), local (Bayer — São Paulo), resumo, brindes, coordenação científica e o botão "Inscrever-se no Beyond Collagen".
 - **Link de inscrição:** `https://www.asaas.com/000/c/9nzedgwxtixywefh`, na imagem e no botão (abre em nova aba). O checkout da BIA Academy online (`ASAAS_LINK`) não mudou.

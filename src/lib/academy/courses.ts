@@ -28,6 +28,8 @@ export interface PresentialCourse {
   imageAlt: string
   /** Link de inscrição e pagamento (Asaas) */
   enrollUrl: string
+  /** Atalho para o e-book do curso na mesma página (opcional) */
+  ebook?: { label: string; href: string }
 }
 
 export const BEYOND_COLLAGEN_COURSE: PresentialCourse = {
@@ -57,6 +59,7 @@ export const BEYOND_COLLAGEN_COURSE: PresentialCourse = {
     "Arte do curso Beyond Collagen — Biofabricação e ciência da regeneração cutânea. Formação teórica e prática, " +
     "28 e 29 de janeiro de 2027, Bayer, São Paulo (SP). Coordenação científica: PhD Janaína Dernowsek. Brinde especial QMatrix.",
   enrollUrl: "https://www.asaas.com/000/c/9nzedgwxtixywefh",
+  ebook: { label: "Baixar o e-book gratuito “Além do Colágeno”", href: "#ebooks-open" },
 }
 
 /** Cursos presenciais com inscrições abertas, na ordem em que aparecem na landing. */
