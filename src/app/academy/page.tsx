@@ -26,7 +26,7 @@ import {
   GraduationCap, PlayCircle, Wrench, Save, CheckCircle2,
   Sparkles, ArrowRight, Users, Building2, Flag, Award,
   MessageCircle, ExternalLink, ChevronDown, ChevronUp,
-  Zap, Gift, FileText, Flame, Timer,
+  Zap, Gift, FileText, Flame, Timer, CalendarDays, MapPin,
 } from "lucide-react"
 import { cn } from "@/lib/utils/helpers"
 import {
@@ -38,6 +38,7 @@ import {
   getOpenAccessEbooks,
   getStudentOnlyEbooks,
 } from "@/lib/academy/library-content"
+import { PRESENTIAL_COURSES } from "@/lib/academy/courses"
 import { BrindeDownloadGate } from "./_components/BrindeDownloadGate"
 
 // ─── Constantes comerciais oficiais (LOCKED) ─────────────────────
@@ -422,6 +423,105 @@ export default function AcademyLandingPage() {
           </div>
         </div>
       </section>
+
+      {/* ── R50 · Cursos presenciais com inscrições abertas ──── */}
+      {PRESENTIAL_COURSES.map((course) => (
+        <section
+          key={course.id}
+          id={course.id}
+          className="pb-16 sm:pb-20 px-4 sm:px-6"
+          data-testid={`academy-section-course-${course.id}`}
+        >
+          <div className="max-w-6xl mx-auto">
+            <article className="overflow-hidden rounded-3xl border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-500/[0.08] via-violet-500/[0.05] to-transparent">
+              <div className="grid lg:grid-cols-2">
+                <a
+                  href={course.enrollUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "image" })}
+                  className="flex items-center justify-center p-4 sm:p-6 lg:p-8"
+                  data-testid={`academy-course-image-link-${course.id}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={course.imageUrl}
+                    alt={course.imageAlt}
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="w-full h-auto rounded-2xl shadow-2xl shadow-black/40"
+                    data-testid={`academy-course-image-${course.id}`}
+                  />
+                </a>
+
+                <div className="p-6 sm:p-10 flex flex-col justify-center">
+                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 mb-4 text-xs font-semibold text-fuchsia-100">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    Novo curso presencial · {course.format}
+                  </div>
+
+                  <h2 className="text-3xl sm:text-4xl font-bold leading-tight">{course.title}</h2>
+                  <p className="text-base sm:text-lg text-violet-200 mt-1 mb-5">{course.subtitle}</p>
+
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 mb-5 text-sm text-gray-100">
+                    <span className="inline-flex items-center gap-2">
+                      <CalendarDays className="w-4 h-4 text-fuchsia-300" />
+                      <strong className="font-semibold">{course.dates}</strong>
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-fuchsia-300" />
+                      <strong className="font-semibold">{course.location}</strong>
+                    </span>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-5">{course.summary}</p>
+
+                  <ul className="space-y-2 mb-5">
+                    {course.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2.5 text-sm text-gray-200">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="rounded-xl border border-amber-400/30 bg-amber-500/[0.07] p-3.5 mb-5 flex items-start gap-2.5">
+                    <Gift className="w-4 h-4 text-amber-300 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-amber-100/90 leading-snug">
+                      <strong className="text-amber-200">Brindes:</strong> {course.gifts}.
+                    </p>
+                  </div>
+
+                  <p className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-400 mb-6">
+                    <GraduationCap className="w-4 h-4 text-violet-300 flex-shrink-0 mt-0.5" />
+                    <span>
+                      Coordenação científica: <strong className="text-white">{course.coordinator.name}</strong>
+                      <br />
+                      {course.coordinator.role}
+                    </span>
+                  </p>
+
+                  <a
+                    href={course.enrollUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "button" })}
+                    className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-base font-semibold px-6 py-3.5 shadow-xl shadow-fuchsia-500/20"
+                    data-testid={`academy-course-cta-${course.id}`}
+                  >
+                    Inscrever-se no {course.title}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <p className="text-xs text-gray-500 mt-3">
+                    Inscrição e pagamento pelo Asaas, em página separada. Este curso é vendido à parte da BIA Academy online.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      ))}
 
       {/* ── Programa oficial ─────────────────────────────────── */}
       <section

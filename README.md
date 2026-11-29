@@ -211,6 +211,15 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ## 🗓 Changelog Recente
 
+### R50 — Curso presencial Beyond Collagen na página da Academy (2026-11-29)
+- **O que entrou:** seção do curso em `/academy`, logo depois do topo da página e antes de "O que está incluído na sua matrícula": arte de divulgação, datas (28 e 29 de janeiro de 2027), local (Bayer — São Paulo), resumo, brindes, coordenação científica e o botão "Inscrever-se no Beyond Collagen".
+- **Link de inscrição:** `https://www.asaas.com/000/c/9nzedgwxtixywefh`, na imagem e no botão (abre em nova aba). O checkout da BIA Academy online (`ASAAS_LINK`) não mudou.
+- **Onde ficam os dados:** `src/lib/academy/courses.ts` (lista `PRESENTIAL_COURSES`); a arte está em `public/images/cursos/beyond-collagen-2027.jpg`. Para divulgar outro curso, acrescenta-se um item à lista.
+- **Textos:** resumo, destaques e brindes vêm da descrição do curso na página de inscrição do Asaas, consultada em 29/11/2026. O preço não aparece na página da Academy.
+- **Cliques:** imagem e botão registram o evento `course_enroll_clicked` em `/api/academy/analytics`.
+- **Testes:** 9 novos em `tests/r50_beyond_collagen_course.test.ts`.
+- **Não incluído:** o e-book do curso (o PDF ainda não foi enviado).
+
 ### R49 — IA da plataforma migrada do Google Gemini para o Claude (2026-11-27)
 - **Motivo:** o crédito pré-pago da conta Google acabou (a API respondia 402 "prepayment credits are depleted" em 27/11), então toda chamada de IA falhava.
 - **O que mudou:** `src/lib/ai/gemini.ts` virou `src/lib/ai/llm.ts` e passou a chamar o Claude pelo SDK da Anthropic. As funções exportadas (`generateContent`, `generateChat`, `generateChatStream`, `generateStructured`) mantêm nomes e formatos, então as rotas só trocaram o import. Os prompts de sistema não foram alterados.
