@@ -98,12 +98,12 @@ export async function sendPasswordResetEmail(
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "")
-      console.warn(`[password-reset][resend] HTTP ${res.status}: ${errText.slice(0, 200)}`)
+      console.warn(`[password-reset][resend] HTTP ${res.status}: ${errText.slice(0, 500)}`)
       return {
         emailSent: false,
         resetUrl,
         provider: "resend",
-        error: `Resend ${res.status}`,
+        error: `Resend ${res.status}: ${errText.slice(0, 300)}`,
       }
     }
 
