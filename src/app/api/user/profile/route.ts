@@ -4,7 +4,7 @@
  *  ─────────────────────────────────────────────────────────────────────
  *  GET    → retorna { researchArea, name, institution } do usuário logado
  *  PATCH  → body { researchArea?, institution? }
- *           Valida researchArea contra o catálogo de 6 UserProfiles.
+ *           Valida researchArea contra o catálogo de 10 UserProfiles.
  *           Grava User.researchArea (campo existente, não precisa migration).
  *
  *  O researchArea aqui é o UserProfileId do R14.1 (orthopedist, dermatologist,

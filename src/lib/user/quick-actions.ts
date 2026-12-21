@@ -2,7 +2,7 @@
  * ═══════════════════════════════════════════════════════════════════════
  *  BIA v4 · R14.1 · Quick Actions reorganizados por perfil + modo UI
  *  ─────────────────────────────────────────────────────────────────────
- *  Dado o perfil do usuário (ortopedista, dermatologista, etc.) e o modo
+ *  Dado o perfil do usuário (ortopedista, dermatologista, biomédico, etc.) e o modo
  *  UI escolhido (clinical/researcher), retorna uma lista REORDENADA de
  *  QuickActions com:
  *    - Ações destacadas do perfil (vêm primeiro, visualmente marcadas)

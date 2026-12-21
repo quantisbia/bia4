@@ -3,11 +3,12 @@
  *  R14.1 — Opção A "Clean & Clareza" (Sprint 1)
  *  ─────────────────────────────────────────────────────────────────────
  *  DECISÃO (Janaina, 2026-10-19):
- *   Reorganizar a plataforma BIA (não a Academy) para 6 perfis de usuário:
- *   ortopedistas, dermatologistas, dentistas, pós-grad, graduação, pesquisadores.
+ *   Reorganizar a plataforma BIA (não a Academy) para perfis de usuário:
+ *   ortopedistas, dermatologistas, dentistas, pós-grad, graduação, pesquisadores
+ *   (+ Dez/2026: biomédico, biólogo, farmacêutico, esteta).
  *
  *  REGRAS DE NEGÓCIO QUE ESTE ARQUIVO TRAVA:
- *   A) Catálogo de 6 UserProfiles existe (profile.ts)
+ *   A) Catálogo de 10 UserProfiles existe (profile.ts)
  *   B) Dicionário UI (clinical ↔ researcher) tem pelo menos 20 pares de termos
  *   C) UIModeToggle component existe + hook useUIMode exposto
  *   D) Sidebar reorganizada em NAV_GROUPS (5 grupos funcionais)
@@ -59,16 +60,16 @@ const ROOT = resolve(__dirname, "..")
 /* ══════════════════════════════════════════════════════════════════════
  *  A) UserProfiles
  * ══════════════════════════════════════════════════════════════════════ */
-describe("R14.1 · A) Catálogo de 6 UserProfiles", () => {
-  it("exporta exatamente 6 perfis", () => {
-    expect(USER_PROFILES).toHaveLength(6)
+describe("R14.1 · A) Catálogo de 10 UserProfiles", () => {
+  it("exporta exatamente 10 perfis", () => {
+    expect(USER_PROFILES).toHaveLength(10)
   })
 
   it("todos os IDs esperados estão presentes", () => {
     const ids = USER_PROFILES.map(p => p.id).sort()
     expect(ids).toEqual([
-      "dentist", "dermatologist", "orthopedist",
-      "postgrad", "researcher", "undergrad",
+      "biologo", "biomedico", "dentist", "dermatologist", "esteta",
+      "farmaceutico", "orthopedist", "postgrad", "researcher", "undergrad",
     ])
   })
 
@@ -79,7 +80,7 @@ describe("R14.1 · A) Catálogo de 6 UserProfiles", () => {
       expect(p.emoji.length).toBeGreaterThan(0)
       expect(p.description.length).toBeGreaterThan(10)
       expect(["clinical", "researcher"]).toContain(p.defaultMode)
-      expect(["rose", "amber", "sky", "violet", "emerald", "fuchsia"]).toContain(p.accentColor)
+      expect(["rose", "amber", "sky", "violet", "emerald", "fuchsia", "teal", "lime", "indigo", "pink"]).toContain(p.accentColor)
     }
   })
 
@@ -107,7 +108,7 @@ describe("R14.1 · A) Catálogo de 6 UserProfiles", () => {
   })
 
   it("perfis clínicos defaultam para modo 'clinical'", () => {
-    const clin: UserProfileId[] = ["orthopedist", "dermatologist", "dentist", "undergrad"]
+    const clin: UserProfileId[] = ["orthopedist", "dermatologist", "dentist", "undergrad", "farmaceutico", "esteta"]
     for (const id of clin) {
       const p = getProfileById(id)!
       expect(p.defaultMode).toBe("clinical")
@@ -115,7 +116,7 @@ describe("R14.1 · A) Catálogo de 6 UserProfiles", () => {
   })
 
   it("perfis de pesquisa defaultam para modo 'researcher'", () => {
-    const res: UserProfileId[] = ["postgrad", "researcher"]
+    const res: UserProfileId[] = ["postgrad", "researcher", "biomedico", "biologo"]
     for (const id of res) {
       const p = getProfileById(id)!
       expect(p.defaultMode).toBe("researcher")

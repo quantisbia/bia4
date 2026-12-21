@@ -13,7 +13,7 @@
  *  ESTE ARQUIVO TRAVA:
  *   A) Migration add_clinico_labpro_plans existe e contém ALTER TYPE
  *   B) API /api/user/profile existe e exporta GET + PATCH
- *   C) ProfilePicker component existe e lista os 6 perfis
+ *   C) ProfilePicker component existe e lista os 10 perfis
  *   D) Settings page tem nova aba "Minha Área" (specialty)
  *   E) AcademyWelcomeBanner existe e usa o mesmo padrão do ProfileWelcomeBanner
  *   F) AcademySidebar reorganizada em 3 grupos (Aprender/Praticar/Celebrar)
@@ -117,7 +117,7 @@ describe("R14.2 · C) ProfilePicker component", () => {
     expect(src.includes('"use client"') || src.includes("'use client'")).toBe(true)
   })
 
-  it("itera sobre USER_PROFILES para renderizar os 6 cards", () => {
+  it("itera sobre USER_PROFILES para renderizar os 10 cards", () => {
     const src = read(pickerPath)
     expect(src).toContain("USER_PROFILES")
     expect(src).toMatch(/USER_PROFILES\.map/)

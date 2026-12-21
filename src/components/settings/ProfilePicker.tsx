@@ -2,7 +2,7 @@
  * ═══════════════════════════════════════════════════════════════════════
  *  BIA v4 · R14.2 · ProfilePicker — escolha visual do perfil clínico
  *  ─────────────────────────────────────────────────────────────────────
- *  Grid de 6 cards (um por UserProfile) com emoji + label + descrição.
+ *  Grid de 10 cards (um por UserProfile) com emoji + label + descrição.
  *  Usuário clica → PATCH /api/user/profile → salva researchArea no banco.
  *  Depois o dashboard home passa a personalizar baseado nessa escolha.
  *
@@ -50,6 +50,22 @@ const ACCENT: Record<UserProfile["accentColor"], {
   fuchsia: {
     border: "border-fuchsia-500/15", borderActive: "border-fuchsia-500/60",
     bg: "bg-fuchsia-500/[0.04]", text: "text-fuchsia-300", ring: "ring-fuchsia-500/30",
+  },
+  teal: {
+    border: "border-teal-500/15", borderActive: "border-teal-500/60",
+    bg: "bg-teal-500/[0.04]", text: "text-teal-300", ring: "ring-teal-500/30",
+  },
+  lime: {
+    border: "border-lime-500/15", borderActive: "border-lime-500/60",
+    bg: "bg-lime-500/[0.04]", text: "text-lime-300", ring: "ring-lime-500/30",
+  },
+  indigo: {
+    border: "border-indigo-500/15", borderActive: "border-indigo-500/60",
+    bg: "bg-indigo-500/[0.04]", text: "text-indigo-300", ring: "ring-indigo-500/30",
+  },
+  pink: {
+    border: "border-pink-500/15", borderActive: "border-pink-500/60",
+    bg: "bg-pink-500/[0.04]", text: "text-pink-300", ring: "ring-pink-500/30",
   },
 }
 
@@ -119,7 +135,7 @@ export function ProfilePicker({ initialProfile, onSaved }: ProfilePickerProps) {
         </p>
       </div>
 
-      {/* Grid de 6 cards */}
+      {/* Grid de 10 cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {USER_PROFILES.map((profile) => {
           const isActive = selected === profile.id

@@ -3,7 +3,7 @@
  *  BIA v4 · R14.1 · ProfileWelcomeBanner — hero personalizado por perfil
  *  ─────────────────────────────────────────────────────────────────────
  *  Mostra, no topo do dashboard home, um banner específico para o perfil
- *  do usuário (ortopedista, dermatologista, pós-grad, etc.) com:
+ *  do usuário (ortopedista, dermatologista, biomédico, esteta, etc.) com:
  *    • Saudação personalizada
  *    • CTA para a ferramenta mais relevante
  *    • Link para o e-book recomendado (se existir)
@@ -73,6 +73,34 @@ const ACCENT_STYLES: Record<UserProfile["accentColor"], {
     glow: "shadow-fuchsia-500/10",
     btn: "bg-fuchsia-500 hover:bg-fuchsia-400 text-white",
   },
+  teal: {
+    bg: "bg-gradient-to-br from-teal-500/10 via-cyan-500/5 to-transparent",
+    border: "border-teal-500/20",
+    text: "text-teal-300",
+    glow: "shadow-teal-500/10",
+    btn: "bg-teal-500 hover:bg-teal-400 text-white",
+  },
+  lime: {
+    bg: "bg-gradient-to-br from-lime-500/10 via-green-500/5 to-transparent",
+    border: "border-lime-500/20",
+    text: "text-lime-300",
+    glow: "shadow-lime-500/10",
+    btn: "bg-lime-500 hover:bg-lime-400 text-black",
+  },
+  indigo: {
+    bg: "bg-gradient-to-br from-indigo-500/10 via-blue-500/5 to-transparent",
+    border: "border-indigo-500/20",
+    text: "text-indigo-300",
+    glow: "shadow-indigo-500/10",
+    btn: "bg-indigo-500 hover:bg-indigo-400 text-white",
+  },
+  pink: {
+    bg: "bg-gradient-to-br from-pink-500/10 via-rose-500/5 to-transparent",
+    border: "border-pink-500/20",
+    text: "text-pink-300",
+    glow: "shadow-pink-500/10",
+    btn: "bg-pink-500 hover:bg-pink-400 text-white",
+  },
 }
 
 /* ──────────────────────────────────────────────────────────────────────
@@ -85,6 +113,10 @@ const PROFILE_PRIMARY_CTA: Record<string, { label: string; href: string }> = {
   postgrad:       { label: "Iniciar novo Pipeline",              href: "/dashboard/pipeline" },
   undergrad:      { label: "Começar pelo guia passo-a-passo",    href: "/dashboard/manual" },
   researcher:     { label: "Abrir Formulador Pro",               href: "/dashboard/bioprint/bioink?mode=pro" },
+  biomedico:      { label: "Abrir Formulador Pro",               href: "/dashboard/bioprint/bioink?mode=pro" },
+  biologo:        { label: "Criar Esferoides & Organoides",      href: "/dashboard/organoids" },
+  farmaceutico:   { label: "Formular biomaterial injetável",     href: "/dashboard/bioprint/bioink?mode=pro" },
+  esteta:         { label: "Ver protocolos de bioestimuladores", href: "/dashboard/protocols" },
 }
 
 /* ──────────────────────────────────────────────────────────────────────
@@ -103,6 +135,14 @@ const PROFILE_HEADLINES: Record<string, string> = {
     "Trilha guiada passo-a-passo, templates prontos e tutoriais pensados para quem está começando.",
   researcher:
     "Formulação avançada de biotintas, reologia completa, dECM customizado e dossiês regulatórios.",
+  biomedico:
+    "Diagnóstico laboratorial, controle de qualidade de biomateriais e modelos celulares para pesquisa translacional.",
+  biologo:
+    "Cultura celular, esferoides e organoides e modelos in vitro para pesquisa básica e aplicada.",
+  farmaceutico:
+    "Formulação de biomateriais injetáveis, ativos farmacêuticos e desenvolvimento de produtos para dermocosmética.",
+  esteta:
+    "Bioestimuladores, ácido hialurônico e protocolos de rejuvenescimento regenerativo baseados em evidências.",
 }
 
 /* ══════════════════════════════════════════════════════════════════════

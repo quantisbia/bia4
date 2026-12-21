@@ -125,7 +125,7 @@ export const NAV_HOME: NavItem = {
   label: "Visão Geral",
   icon: LayoutDashboard,
   exact: true,
-  info: "Painel inicial personalizado conforme seu perfil (ortopedista, dermatologista, dentista, pós-grad, graduação ou pesquisador).",
+  info: "Painel inicial personalizado conforme seu perfil (ortopedista, dermatologista, dentista, pós-grad, graduação, pesquisador, biomédico, biólogo, farmacêutico ou esteta).",
 }
 
 /* R45 · BIA OS — mesmo conjunto de rotas, agrupado pelos ambientes do Biofabrication OS.

@@ -2,7 +2,7 @@
  * ═══════════════════════════════════════════════════════════════════════
  *  BIA v4 · R14.1 · User Profile — segmentação por perfil clínico/acadêmico
  *  ─────────────────────────────────────────────────────────────────────
- *  A plataforma BIA atende 6 perfis distintos — cada um tem necessidades
+ *  A plataforma BIA atende 10 perfis distintos — cada um tem necessidades
  *  diferentes de UI, linguagem e fluxos destacados no dashboard.
  *
  *  O perfil é escolhido no onboarding (ou na área de configurações) e
@@ -26,6 +26,10 @@ export type UserProfileId =
   | "postgrad"          // Aluno de pós-graduação (mestrado/doutorado)
   | "undergrad"         // Aluno de graduação
   | "researcher"        // Pesquisador sênior / docente
+  | "biomedico"         // Biomédico(a) — diagnóstico, controle de qualidade, pesquisa translacional
+  | "biologo"           // Biólogo(a) — cultura celular, esferoides/organoides, biologia básica
+  | "farmaceutico"      // Farmacêutico(a) — formulação, biomateriais injetáveis, regulatório
+  | "esteta"            // Esteticista / Biomédico(a) Esteta — procedimentos estéticos regenerativos
 
 export interface UserProfile {
   id: UserProfileId
@@ -48,11 +52,11 @@ export interface UserProfile {
   /** Módulos da Academy destacados (slugs) */
   recommendedModuleSlugs: string[]
   /** Cor temática pro perfil (tailwind) */
-  accentColor: "rose" | "amber" | "sky" | "violet" | "emerald" | "fuchsia"
+  accentColor: "rose" | "amber" | "sky" | "violet" | "emerald" | "fuchsia" | "teal" | "lime" | "indigo" | "pink"
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
- *  Catálogo dos 6 perfis
+ *  Catálogo dos 10 perfis
  * ═══════════════════════════════════════════════════════════════════════ */
 
 export const USER_PROFILES: UserProfile[] = [
@@ -135,6 +139,62 @@ export const USER_PROFILES: UserProfile[] = [
     recommendedKitCategories: ["pesquisa", "tecidos-moles"],
     recommendedModuleSlugs: ["biotintas", "celulas", "organoides", "desenvolvimento-projeto"],
     accentColor: "fuchsia",
+  },
+  {
+    id: "biomedico",
+    label: "Biomédico(a)",
+    shortLabel: "Biomedicina",
+    emoji: "🧬",
+    description:
+      "Diagnóstico laboratorial, controle de qualidade de biomateriais e modelos celulares para pesquisa translacional.",
+    defaultMode: "researcher",
+    highlightedActions: ["formulator-pro", "organoids", "analyses", "protocols", "knowledge"],
+    recommendedKitCategories: ["pesquisa", "biomedicina"],
+    recommendedEbookId: "ebook-hidrogeis-regenerativos-2026",
+    recommendedModuleSlugs: ["biomateriais", "celulas", "avaliacao-celular", "tecidos"],
+    accentColor: "teal",
+  },
+  {
+    id: "biologo",
+    label: "Biólogo(a)",
+    shortLabel: "Biologia",
+    emoji: "🧫",
+    description:
+      "Cultura celular, esferoides e organoides, biologia do desenvolvimento e modelos in vitro para pesquisa básica e aplicada.",
+    defaultMode: "researcher",
+    highlightedActions: ["organoids", "formulator-pro", "pipeline", "analyses", "knowledge"],
+    recommendedKitCategories: ["pesquisa", "biologia-celular"],
+    recommendedEbookId: "ebook-limitacoes-desafios-biofabricacao-2026",
+    recommendedModuleSlugs: ["celulas", "esferoides-organoides", "avaliacao-celular", "introducao-biofabricacao"],
+    accentColor: "lime",
+  },
+  {
+    id: "farmaceutico",
+    label: "Farmacêutico(a)",
+    shortLabel: "Farmácia",
+    emoji: "💊",
+    description:
+      "Formulação de biomateriais injetáveis, ativos farmacêuticos, controle regulatório e desenvolvimento de produtos para dermocosmética e saúde.",
+    defaultMode: "clinical",
+    highlightedActions: ["formulator-pro", "protocols", "analyses", "chat"],
+    recommendedKitCategories: ["farmacia", "dermocosmetica"],
+    recommendedEbookId: "ebook-hidrogeis-regenerativos-2026",
+    recommendedModuleSlugs: ["biomateriais", "biotintas", "desenvolvimento-projeto"],
+    accentColor: "indigo",
+  },
+  {
+    id: "esteta",
+    label: "Esteticista / Biomédico(a) Esteta",
+    shortLabel: "Estética",
+    emoji: "✨",
+    description:
+      "Procedimentos estéticos regenerativos, bioestimuladores, ácido hialurônico e protocolos de rejuvenescimento baseados em evidências.",
+    defaultMode: "clinical",
+    highlightedActions: ["formulator-pro", "protocols", "chat", "knowledge"],
+    recommendedKitCategories: ["estetica", "dermatologia"],
+    recommendedEbookId: "ebook-alem-do-colageno-2026",
+    recommendedModuleSlugs: ["tecidos", "biotintas", "celulas"],
+    accentColor: "pink",
   },
 ]
 
