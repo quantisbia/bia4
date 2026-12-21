@@ -303,6 +303,50 @@ export const QUANTIS_WHITE_PAPERS: QuantisWhitePaper[] = [
       "BIA Academy. Limitações e desafios da biofabricação — o estado da arte em 2024–2026 e o que ele significa para o seu projeto. " +
       "Quantis Biotechnology, complemento de leitura do Módulo 1, novembro de 2026, 18p. Exclusivo para alunos da BIA Academy — biaquantis.bio/academy",
   },
+  {
+    id: "ebook-hidrogeis-regenerativos-2026",
+    kind: "ebook",
+    title: "Hidrogéis regenerativos: da pele ao osso",
+    subtitle: "Composição, evidências científicas, panorama regulatório e tempo de desenvolvimento",
+    authors: ["Dra. Janaína Dernowsek, PhD", "Quantis Biotechnology"],
+    year: 2026,
+    category: "Biomateriais · Hidrogéis Regenerativos",
+    audience:
+      "Pesquisadores, médicos, biomédicos, engenheiros de tecidos, profissionais regulatórios e estudantes de pós-graduação em medicina regenerativa e biomateriais",
+    abstract:
+      "E-book técnico de 26 páginas que mapeia o panorama de biomateriais em medicina regenerativa a partir de evidências públicas sobre hidrogéis bioativos. " +
+      "Percorre, produto a produto, com composição, evidência clínica, cronologia de desenvolvimento e status regulatório: ECMT-100 WMD (MEC para feridas, FDA 510(k) 2026), " +
+      "Regranex/becaplermin (FDA 1997), Hemastyl (FDA 510(k) 2025), Skinvive by Juvéderm (FDA PMA), GelrinC (CE Israel, cartilagem), BST-CarGel e ChondroFiller (cartilagem articular), " +
+      "Cartistem (terapia celular MFDS Coreia), CartRevive e VentriGel (plataformas investigacionais em cartilagem e coração), i-FACTOR (FDA PMA, fusão óssea), " +
+      "MEC humana biofabricada (FDM-gel, Hutrigel) e Intrasite Gel (registrado na Anvisa). Inclui tabela comparativa de propriedades e limitações de 10 biomateriais " +
+      "(ácido hialurônico, colágeno, GelMA, alginato, quitosana, PEG, CMC, fibrina, MEC descelularizada e MEC humana biofabricada), panorama regulatório brasileiro " +
+      "(RDC 751/2022, RDC 848/2024), cronologia comparada de tempo de P&D de cada tecnologia e 34 referências bibliográficas com DOI.",
+    keywords: [
+      "hidrogéis regenerativos",
+      "medicina regenerativa",
+      "biomateriais",
+      "matriz extracelular",
+      "cartilagem articular",
+      "regeneração óssea",
+      "cicatrização de feridas",
+      "FDA 510(k)",
+      "panorama regulatório",
+      "ANVISA",
+      "GelMA",
+      "MEC descelularizada",
+    ],
+    // pdfUrl é o PATH PÚBLICO da rota protegida; o arquivo real está em src/content/ebooks/.
+    pdfUrl: "/api/library/download/ebook-hidrogeis-regenerativos-2026",
+    privateFilePath: "src/content/ebooks/ebook-hidrogeis-regenerativos-2026.pdf",
+    pages: 26,
+    sizeMb: 5.85,
+    language: "pt-BR",
+    openAccess: false,          // ⬅ PRIVADO
+    restrictedToStudents: true, // ⬅ só alunos BIA Academy ACTIVE/COMPLETED
+    citation:
+      "Dernowsek, J. Hidrogéis regenerativos: da pele ao osso — panorama de biomateriais em medicina regenerativa. " +
+      "Quantis Biotechnology / BIA Academy, edição pública, dezembro de 2026, 26p. Exclusivo para alunos da BIA Academy — biaquantis.bio/academy",
+  },
 ]
 
 /* ─────────────────────────────────────────────────────────────────────────
