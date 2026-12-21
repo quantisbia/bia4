@@ -338,6 +338,7 @@ export const QUANTIS_WHITE_PAPERS: QuantisWhitePaper[] = [
     // pdfUrl é o PATH PÚBLICO da rota protegida; o arquivo real está em src/content/ebooks/.
     pdfUrl: "/api/library/download/ebook-hidrogeis-regenerativos-2026",
     privateFilePath: "src/content/ebooks/ebook-hidrogeis-regenerativos-2026.pdf",
+    coverUrl: "/library/ebook-assets/cover-hidrogeis-regenerativos-2026.jpg",
     pages: 26,
     sizeMb: 5.85,
     language: "pt-BR",
