@@ -33,6 +33,7 @@ import {
   isBlackFridayActive, BF_ACADEMY, BF_ENDS_LABEL, bfAcademyAnchor, bfAcademyPercent,
   bfAcademyAnnualPerMonth, bfAcademyCta, bfMsLeft, brl,
 } from "@/lib/promo/black-friday"
+import { isAcademyPromoActive, academyCheckoutLink } from "@/lib/promo/academy-discount"
 import {
   getFeaturedWhitePaper,
   getOpenAccessEbooks,
@@ -396,7 +397,7 @@ export default function AcademyLandingPage() {
               Já sou aluno
             </Link>
             <a
-              href={ASAAS_LINK}
+              href={academyCheckoutLink(ASAAS_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "nav" })}
@@ -457,7 +458,7 @@ export default function AcademyLandingPage() {
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch max-w-xl mx-auto">
             <a
-              href={ASAAS_LINK}
+              href={academyCheckoutLink(ASAAS_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "hero" })}
@@ -725,7 +726,7 @@ export default function AcademyLandingPage() {
                         }
                       />
                       <Link
-                        href={ASAAS_LINK}
+                        href={academyCheckoutLink(ASAAS_LINK)}
                         onClick={() => trackEvent("cta_asaas_clicked", { location: "brinde_section" })}
                         data-testid="academy-brinde-cta-asaas"
                         className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-violet-700/30 bg-violet-700/[0.06] hover:bg-violet-700/[0.12] text-violet-800 font-semibold text-sm transition-all"
@@ -844,7 +845,7 @@ export default function AcademyLandingPage() {
                       </p>
                       <div className="flex flex-col sm:flex-row gap-2">
                         <Link
-                          href={ASAAS_LINK}
+                          href={academyCheckoutLink(ASAAS_LINK)}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() =>
@@ -1284,7 +1285,7 @@ export default function AcademyLandingPage() {
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span><strong className="text-[#241f33]">7 dias de garantia</strong> incondicional</span></li>
               </ul>
               <a
-                href={ASAAS_LINK}
+                href={academyCheckoutLink(ASAAS_LINK)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("cta_asaas_clicked", { location: "pricing" })}
@@ -1401,7 +1402,7 @@ export default function AcademyLandingPage() {
           {/* CTAs — inscrição + login lado-a-lado (R13.10.2: adicionado login também aqui). */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href={ASAAS_LINK}
+              href={academyCheckoutLink(ASAAS_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "footer_cta" })}
