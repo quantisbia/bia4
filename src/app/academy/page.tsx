@@ -70,6 +70,27 @@ const PRICE_PER_INSTALLMENT = (PRICE_BRL / PRICE_INSTALLMENTS).toLocaleString("p
   minimumFractionDigits: 2,
 })
 
+// ─── Promo temporária: 20% OFF no curso online (válida até 05/01/2027) ───
+// Pedido direto (2026-12-28). Não mexe no PRICE_BRL "cheio" (fallback pós-promo),
+// só exibe o valor promocional enquanto a promoção estiver ativa.
+const PROMO_DISCOUNT_PCT = 20
+const PROMO_ENDS_AT = "2027-01-05T23:59:59-03:00"
+const PROMO_ENDS_LABEL = "05/01/2027"
+function isPromoActive(now: Date = new Date()): boolean {
+  return now.getTime() <= new Date(PROMO_ENDS_AT).getTime()
+}
+const PROMO_PRICE_BRL = Math.round(PRICE_BRL * (1 - PROMO_DISCOUNT_PCT / 100))
+const PROMO_PRICE_BRL_FORMATTED = PROMO_PRICE_BRL.toLocaleString("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 2,
+})
+const PROMO_PRICE_PER_INSTALLMENT = (PROMO_PRICE_BRL / PRICE_INSTALLMENTS).toLocaleString("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  minimumFractionDigits: 2,
+})
+
 // ─── R42 · Black Friday da Academy (curso + acesso integral à BIA) ───────
 function useCountdown() {
   const [ms, setMs] = useState<number | null>(null)
@@ -1229,14 +1250,27 @@ export default function AcademyLandingPage() {
                 data-testid="academy-price-block"
                 className="rounded-xl bg-violet-50 border border-violet-700/15 px-4 py-3 mb-5"
               >
-                <div className="flex items-baseline gap-2">
+                {isPromoActive() && (
+                  <div className="flex items-center gap-2 mb-2" data-testid="academy-promo-badge">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-violet-700 to-[#2c6e7f] text-white text-[10px] font-bold uppercase tracking-wide px-2.5 py-1">
+                      <Sparkles className="w-3 h-3" /> {PROMO_DISCOUNT_PCT}% OFF
+                    </span>
+                    <span className="text-[11px] text-[#847c92]">até {PROMO_ENDS_LABEL}</span>
+                  </div>
+                )}
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  {isPromoActive() && (
+                    <span className="text-base text-[#9a93a6] line-through decoration-[#9a93a6]/70">
+                      {PRICE_BRL_FORMATTED}
+                    </span>
+                  )}
                   <span className="text-3xl sm:text-4xl font-bold text-[#201a30] tracking-tight">
-                    {PRICE_BRL_FORMATTED}
+                    {isPromoActive() ? PROMO_PRICE_BRL_FORMATTED : PRICE_BRL_FORMATTED}
                   </span>
                   <span className="text-xs text-[#847c92]">à vista</span>
                 </div>
                 <p className="text-[11px] text-[#847c92] mt-1">
-                  ou até <span className="font-semibold text-violet-700">{PRICE_INSTALLMENTS}x de {PRICE_PER_INSTALLMENT}</span> no cartão
+                  ou até <span className="font-semibold text-violet-700">{PRICE_INSTALLMENTS}x de {isPromoActive() ? PROMO_PRICE_PER_INSTALLMENT : PRICE_PER_INSTALLMENT}</span> no cartão
                 </p>
               </div>
 
