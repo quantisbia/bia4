@@ -67,20 +67,27 @@ describe("R50 · seção do curso na landing /academy", () => {
 
   it("os links de inscrição abrem em nova aba com rel seguro e registram o clique", () => {
     const start = landing.indexOf("PRESENTIAL_COURSES.map((course) =>")
-    const end = landing.indexOf("Programa oficial", start)
+    const end = landing.indexOf("</section>", landing.indexOf("</section>", start) + 1)
     const block = landing.slice(start, end)
     expect((block.match(/target="_blank"/g) ?? []).length).toBe(2)
     expect((block.match(/rel="noopener noreferrer"/g) ?? []).length).toBe(2)
     expect((block.match(/trackEvent\("course_enroll_clicked"/g) ?? []).length).toBe(2)
   })
 
-  it("a seção do curso vem depois do hero e antes do programa da Academy", () => {
+  // R52 · Reposicionado para fora do fluxo principal da Academy, em seção
+  // própria "Formações especializadas" — agora vem depois da biblioteca de
+  // e-books (ebooks-open) e antes de "Para quem é?", não mais logo após o hero.
+  it("a seção do curso vive em 'Formações especializadas', fora do fluxo principal (depois da biblioteca, antes de 'Para quem é?')", () => {
     const hero = landing.indexOf('data-testid="academy-cta-asaas-hero"')
+    const ebooksOpen = landing.indexOf('data-testid="academy-section-ebooks-open"')
+    const formacoes = landing.indexOf('data-testid="academy-section-formacoes-especializadas"')
     const course = landing.indexOf("academy-section-course-")
-    const programa = landing.indexOf('data-testid="academy-section-programa"')
+    const publico = landing.indexOf('data-testid="academy-section-publico"')
     expect(hero).toBeGreaterThan(-1)
-    expect(course).toBeGreaterThan(hero)
-    expect(programa).toBeGreaterThan(course)
+    expect(formacoes).toBeGreaterThan(-1)
+    expect(formacoes).toBeGreaterThan(ebooksOpen)
+    expect(course).toBeGreaterThan(formacoes)
+    expect(publico).toBeGreaterThan(course)
   })
 
   it("o checkout da BIA Academy não mudou e o link do curso não está escrito na landing", () => {

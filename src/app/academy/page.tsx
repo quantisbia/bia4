@@ -203,22 +203,73 @@ function trackEvent(event: string, metadata?: Record<string, unknown>) {
 // Todos marcados como "disponíveis" na landing — vão sendo abertos
 // progressivamente ao longo dos 12 meses. Alunos têm acesso completo
 // a partir do dia 1.
+// R52 · Ementa enriquecida em 4 blocos (Fundamentos → Engenharia →
+// Sistemas biológicos → Translação), com competências e a ferramenta
+// BIA associada a cada módulo (nomes alinhados ao que já existe no
+// perks da oferta Black Friday, acima).
+const MODULE_PHASES = [
+  {
+    phase: "Fundamentos",
+    phaseLabel: "Bloco 1 · Fundamentos",
+    description: "A base científica da biofabricação: dos princípios da engenharia tecidual à formulação de biotintas.",
+    range: [1, 3],
+  },
+  {
+    phase: "Engenharia",
+    phaseLabel: "Bloco 2 · Engenharia",
+    description: "Parâmetros de processo e desenho de arquitetura — da bioimpressão 3D ao projeto do scaffold.",
+    range: [4, 5],
+  },
+  {
+    phase: "Sistemas biológicos",
+    phaseLabel: "Bloco 3 · Sistemas biológicos",
+    description: "Células, tecidos e organoides — da escolha biológica à avaliação pós-impressão.",
+    range: [6, 9],
+  },
+  {
+    phase: "Translação",
+    phaseLabel: "Bloco 4 · Translação",
+    description: "Do protocolo de bancada ao projeto próprio, pronto para escalar e publicar.",
+    range: [10, 12],
+  },
+] as const
+
 const MODULES = [
-  { n:  1, title: "Introdução à Biofabricação",   description: "Engenharia tecidual · Bioimpressão · Aplicações · Limitações",              available: true },
-  { n:  2, title: "Biomateriais",                 description: "Polímeros naturais/sintéticos · Hidrogéis · MEC · Biocompatibilidade",     available: true },
-  { n:  3, title: "Biotintas",                    description: "Formulação · Viscosidade · Reologia · Reticulação · Printabilidade",       available: true },
-  { n:  4, title: "Bioimpressão 3D",              description: "Extrusão · Pressão · Velocidade · Altura de camada · Bicos · Temperatura", available: true },
-  { n:  5, title: "Arquitetura 3D",               description: "Scaffold · Porosidade · Infill · STL · G-code · Geometria",                available: true },
-  { n:  6, title: "Células",                      description: "Tipos celulares · Densidade · Viabilidade · Cultura pós-impressão",         available: true },
-  { n:  7, title: "Tecidos",                      description: "Pele · Osso · Cartilagem · Tecidos moles · Vasos",                          available: true },
-  { n:  8, title: "Esferoides e organoides",      description: "Building blocks · Scaffold-free · Organoides · Modelos de doença",         available: true },
-  { n:  9, title: "Avaliação pós-impressão",      description: "Viabilidade · Morfologia · Mecânica · Histologia · Marcadores",             available: true },
-  { n: 10, title: "Translação",                   description: "Escalabilidade · Reprodutibilidade · Qualidade · Regulação",                available: true },
-  { n: 11, title: "Desenvolvimento de projeto",   description: "Estruture o seu projeto de biofabricação próprio",                          available: true },
-  { n: 12, title: "Projeto final",                description: "Da ideia ao protocolo experimental exportável em PDF/DOCX",                 available: true },
+  { n:  1, title: "Introdução à Biofabricação",   description: "Engenharia tecidual · Bioimpressão · Aplicações · Limitações",              competencies: "Mapear o estado da arte e identificar onde a biofabricação se aplica ao seu projeto.", biaTool: "Chat IA científico",                          available: true },
+  { n:  2, title: "Biomateriais",                 description: "Polímeros naturais/sintéticos · Hidrogéis · MEC · Biocompatibilidade",     competencies: "Selecionar biomateriais por biocompatibilidade, custo e disponibilidade.",                              biaTool: "Formulador Pro",                              available: true },
+  { n:  3, title: "Biotintas",                    description: "Formulação · Viscosidade · Reologia · Reticulação · Printabilidade",       competencies: "Formular e ajustar biotintas com critérios reológicos reprodutíveis.",                                  biaTool: "Formulador Pro",                              available: true },
+  { n:  4, title: "Bioimpressão 3D",              description: "Extrusão · Pressão · Velocidade · Altura de camada · Bicos · Temperatura", competencies: "Calibrar parâmetros de impressão para diferentes biotintas e geometrias.",                              biaTool: "Bioimpressão (STL → G-code)",                 available: true },
+  { n:  5, title: "Arquitetura 3D",               description: "Scaffold · Porosidade · Infill · STL · G-code · Geometria",                competencies: "Desenhar scaffolds com porosidade e infill adequados ao tecido-alvo.",                                  biaTool: "Bioimpressão (STL → G-code)",                 available: true },
+  { n:  6, title: "Células",                      description: "Tipos celulares · Densidade · Viabilidade · Cultura pós-impressão",         competencies: "Definir densidade celular e protocolo de cultura pós-impressão.",                                       biaTool: "Protocolos GLP/GMP",                          available: true },
+  { n:  7, title: "Tecidos",                      description: "Pele · Osso · Cartilagem · Tecidos moles · Vasos",                          competencies: "Aplicar estratégias de biofabricação específicas por tipo de tecido.",                                  biaTool: "Formulador Pro",                              available: true },
+  { n:  8, title: "Esferoides e organoides",      description: "Building blocks · Scaffold-free · Organoides · Modelos de doença",         competencies: "Construir organoides e modelos de doença scaffold-free.",                                              biaTool: "Organoid Builder",                            available: true },
+  { n:  9, title: "Avaliação pós-impressão",      description: "Viabilidade · Morfologia · Mecânica · Histologia · Marcadores",             competencies: "Avaliar viabilidade, morfologia e marcadores com rigor experimental.",                                  biaTool: "Protocolos GLP/GMP",                          available: true },
+  { n: 10, title: "Translação",                   description: "Escalabilidade · Reprodutibilidade · Qualidade · Regulação",                competencies: "Planejar escalabilidade, reprodutibilidade e enquadramento regulatório.",                               biaTool: "Protocolos GLP/GMP",                          available: true },
+  { n: 11, title: "Desenvolvimento de projeto",   description: "Estruture o seu projeto de biofabricação próprio",                          competencies: "Estruturar um projeto de biofabricação próprio, do zero.",                                             biaTool: "Chat IA científico",                          available: true },
+  { n: 12, title: "Projeto final",                description: "Da ideia ao protocolo experimental exportável em PDF/DOCX",                 competencies: "Consolidar e exportar um protocolo experimental pronto para bancada ou publicação.",                    biaTool: "Notebook versionado (V1/V2/V3)",              available: true },
 ]
 
 // ─── Público-alvo ────────────────────────────────────────────────
+// R52 · Personas dedicadas (professores, pós-doc, P&D) com copy própria,
+// além dos chips de área de atuação já existentes (mantidos abaixo).
+const PERSONAS = [
+  {
+    icon: GraduationCap,
+    title: "Professores universitários",
+    text: "Leve biofabricação para a sala de aula com uma plataforma pronta para demonstrações práticas, sem precisar montar um laboratório úmido. Use os módulos como base de disciplina e os protocolos exportáveis como material didático.",
+  },
+  {
+    icon: Award,
+    title: "Pesquisadores e pós-doutorandos",
+    text: "Acelere a fase de padronização de protocolo: formule biotintas, ajuste parâmetros de impressão e documente tudo com versionamento automático, pronto para compor a metodologia de um artigo ou projeto de bolsa.",
+  },
+  {
+    icon: Building2,
+    title: "Diretores e times de P&D",
+    text: "Capacite a equipe técnica em biofabricação com uma trilha estruturada e uma ferramenta de IA que já fica disponível no dia a dia do time — sem depender de consultoria externa para cada novo experimento.",
+  },
+]
+
 const AUDIENCES = [
   { icon: Sparkles,   label: "Biofabricação" },
   { icon: PlayCircle, label: "Bioimpressão 3D" },
@@ -282,33 +333,34 @@ export default function AcademyLandingPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0a0514] text-white">
+    <div className="min-h-screen bg-gradient-to-b from-[#f7f6fb] via-[#f3f1fa] to-[#eef0f4] text-[#241f33]">
       {/* ── Nav ─────────────────────────────────────────────── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#0a0514]/90 backdrop-blur-xl"
+        className="fixed top-0 left-0 right-0 z-50 border-b border-violet-900/10 bg-[#f7f6fb]/90 backdrop-blur-xl"
         data-testid="academy-nav"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <Link href="/academy" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-700 to-[#2c6e7f] flex items-center justify-center shadow-sm">
               <GraduationCap className="w-5 h-5 text-white" />
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight leading-tight block">
-                BIA <span className="text-violet-300">Academy</span>
+              <span className="text-lg font-bold tracking-tight leading-tight block text-[#241f33]">
+                BIA <span className="text-violet-700">Academy</span>
               </span>
-              <span className="hidden sm:block text-[9px] text-violet-300/70 tracking-widest uppercase leading-tight">
-                Biofabricação · Bioimpressão 3D
+              <span className="hidden sm:block text-[9px] text-violet-700/60 tracking-widest uppercase leading-tight">
+                Quantis Biotechnology · Formação científica
               </span>
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-7 text-sm text-gray-400">
-            <a href="#programa"   className="hover:text-white transition-colors">Programa</a>
-            <a href="#como-funciona" className="hover:text-white transition-colors">Como funciona?</a>
-            <a href="#modulos"    className="hover:text-white transition-colors">Módulos</a>
-            <a href="#investimento" className="hover:text-white transition-colors">Investimento</a>
-            <a href="#faq"        className="hover:text-white transition-colors">FAQ</a>
+          <div className="hidden md:flex items-center gap-7 text-sm text-[#5b5468]">
+            <a href="#programa"   className="hover:text-violet-800 transition-colors">Programa</a>
+            <a href="#como-funciona" className="hover:text-violet-800 transition-colors">Como funciona?</a>
+            <a href="#modulos"    className="hover:text-violet-800 transition-colors">Módulos</a>
+            <a href="#publico"    className="hover:text-violet-800 transition-colors">Para quem é</a>
+            <a href="#investimento" className="hover:text-violet-800 transition-colors">Investimento</a>
+            <a href="#faq"        className="hover:text-violet-800 transition-colors">FAQ</a>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -317,7 +369,7 @@ export default function AcademyLandingPage() {
             <Link
               href="/auth/login?callbackUrl=/academy/dashboard"
               onClick={() => trackEvent("cta_login_clicked")}
-              className="text-xs sm:text-sm text-violet-200 hover:text-white transition-colors px-2.5 sm:px-3 py-2 rounded-lg border border-violet-500/30 sm:border-transparent hover:border-violet-500/50 whitespace-nowrap"
+              className="text-xs sm:text-sm text-violet-800 hover:text-violet-950 transition-colors px-2.5 sm:px-3 py-2 rounded-lg border border-violet-700/25 sm:border-transparent hover:border-violet-700/40 whitespace-nowrap"
               data-testid="academy-cta-login"
             >
               Já sou aluno
@@ -327,7 +379,7 @@ export default function AcademyLandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "nav" })}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 shadow-lg shadow-violet-500/20 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-700 to-[#2c6e7f] hover:from-violet-600 hover:to-[#366f80] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 shadow-md shadow-violet-900/10 whitespace-nowrap"
               data-testid="academy-cta-asaas-nav"
             >
               Inscreva-se
@@ -338,43 +390,48 @@ export default function AcademyLandingPage() {
       </nav>
 
       {/* ── Hero ────────────────────────────────────────────── */}
-      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6">
+      <section className="relative pt-28 sm:pt-36 pb-16 sm:pb-24 px-4 sm:px-6 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-20 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-3xl" />
-          <div className="absolute top-40 right-1/4 w-96 h-96 bg-fuchsia-600/10 rounded-full blur-3xl" />
+          <div className="absolute top-10 left-1/4 w-[32rem] h-[32rem] bg-violet-300/25 rounded-full blur-3xl" />
+          <div className="absolute top-32 right-1/5 w-[28rem] h-[28rem] bg-[#2c6e7f]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[36rem] h-64 bg-gradient-to-t from-white/60 to-transparent blur-2xl" />
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           {isBlackFridayActive() ? (
-            <a href="#investimento" data-testid="academy-bf-hero-chip" className="inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-gradient-to-r from-amber-500/15 to-orange-600/15 px-3.5 py-1.5 mb-6 text-xs text-amber-100 hover:border-amber-300 transition-colors">
-              <Flame className="w-3.5 h-3.5 text-amber-300" />
-              <span className="font-bold uppercase tracking-wider text-amber-300">Black Friday</span>
-              <span>curso + plataforma BIA por <strong className="text-white">{brl(BF_ACADEMY.monthly)}/mês</strong> · anual <strong className="text-white">{bfAcademyPercent()}% OFF</strong></span>
+            <a href="#investimento" data-testid="academy-bf-hero-chip" className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-gradient-to-r from-amber-400/15 to-orange-500/15 px-3.5 py-1.5 mb-6 text-xs text-amber-800 hover:border-amber-400 transition-colors">
+              <Flame className="w-3.5 h-3.5 text-amber-600" />
+              <span className="font-bold uppercase tracking-wider text-amber-700">Black Friday</span>
+              <span>curso + plataforma BIA por <strong className="text-amber-900">{brl(BF_ACADEMY.monthly)}/mês</strong> · anual <strong className="text-amber-900">{bfAcademyPercent()}% OFF</strong></span>
               <ArrowRight className="w-3 h-3" />
             </a>
           ) : (
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 mb-6 text-xs text-emerald-200">
-              <CheckCircle2 className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#2c6e7f]/30 bg-[#2c6e7f]/[0.07] px-3 py-1.5 mb-6 text-xs text-[#1f5361] font-medium">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2c6e7f]" />
               Turma aberta · Todos os 12 módulos disponíveis desde o 1º dia
             </div>
           )}
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            Saia do papel e{" "}
-            <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
-              bioimprima o seu primeiro tecido
-            </span>{" "}
-            em 12 semanas.
-          </h1>
-
-          <p className="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto mb-3 leading-relaxed">
-            A única formação em biofabricação onde a <strong className="text-white">plataforma de IA científica</strong> abre junto com a aula.
-            Formule biotintas, fatie modelos 3D e gere protocolos de bancada no mesmo clique.
+          <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-700/70 mb-4">
+            Vertical científica de formação · Quantis Biotechnology
           </p>
 
-          <p className="text-sm sm:text-base text-gray-400 max-w-xl mx-auto mb-10">
-            <strong className="text-white">12 módulos</strong> · <strong className="text-white">12 meses de acesso</strong> ·
-            {" "}<strong className="text-white">3 encontros ao vivo</strong> · <strong className="text-white">certificado reconhecido</strong>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-[#201a30]">
+            Saia da teoria e{" "}
+            <span className="bg-gradient-to-r from-violet-700 to-[#2c6e7f] bg-clip-text text-transparent">
+              desenvolva projetos de biofabricação
+            </span>{" "}
+            com rigor científico.
+          </h1>
+
+          <p className="text-base sm:text-xl text-[#4b4458] max-w-2xl mx-auto mb-3 leading-relaxed">
+            A única formação em biofabricação onde a <strong className="text-[#241f33]">plataforma de IA científica</strong> abre junto com a aula.
+            Formule biotintas, fatie modelos 3D e gere protocolos de bancada rastreáveis, do primeiro módulo ao projeto final.
+          </p>
+
+          <p className="text-sm sm:text-base text-[#6a6276] max-w-xl mx-auto mb-10">
+            <strong className="text-[#241f33]">12 módulos</strong> · <strong className="text-[#241f33]">12 meses de acesso</strong> ·
+            {" "}<strong className="text-[#241f33]">3 encontros ao vivo</strong> · <strong className="text-[#241f33]">certificado reconhecido</strong>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch max-w-xl mx-auto">
@@ -383,7 +440,7 @@ export default function AcademyLandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "hero" })}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-base font-semibold px-6 py-4 shadow-xl shadow-violet-500/25"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-[#2c6e7f] hover:from-violet-600 hover:to-[#366f80] text-white text-base font-semibold px-6 py-4 shadow-xl shadow-violet-900/15"
               data-testid="academy-cta-asaas-hero"
             >
               Garantir minha vaga
@@ -394,7 +451,7 @@ export default function AcademyLandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_whatsapp_clicked", { location: "hero" })}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white text-base font-semibold px-6 py-4"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-violet-50 border border-violet-900/15 text-[#241f33] text-base font-semibold px-6 py-4 shadow-sm"
               data-testid="academy-cta-whatsapp-hero"
             >
               <MessageCircle className="w-4 h-4" />
@@ -402,153 +459,43 @@ export default function AcademyLandingPage() {
             </a>
           </div>
 
-          <p className="text-xs text-gray-500 mt-4">
+          <p className="text-xs text-[#847c92] mt-4">
             Pagamento à vista ou em até 12x sem juros · acesso liberado em 24h · certificado ao concluir
           </p>
 
           {/* Mini-prova social / destaques */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-gray-400">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-[#5b5468]">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Curadoria científica <strong className="text-white">Quantis Biotechnology</strong>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2c6e7f]" />
+              Curadoria científica <strong className="text-[#241f33]">Quantis Biotechnology</strong>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <strong className="text-white">65+ artigos</strong> curados e citáveis
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2c6e7f]" />
+              <strong className="text-[#241f33]">65+ artigos</strong> curados e citáveis
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Projeto final <strong className="text-white">rastreável e versionado</strong>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2c6e7f]" />
+              Projeto final <strong className="text-[#241f33]">rastreável e versionado</strong>
             </span>
           </div>
         </div>
       </section>
 
-      {/* ── R50 · Cursos presenciais com inscrições abertas ──── */}
-      {PRESENTIAL_COURSES.map((course) => (
-        <section
-          key={course.id}
-          id={course.id}
-          className="pb-16 sm:pb-20 px-4 sm:px-6"
-          data-testid={`academy-section-course-${course.id}`}
-        >
-          <div className="max-w-6xl mx-auto">
-            <article className="overflow-hidden rounded-3xl border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-500/[0.08] via-violet-500/[0.05] to-transparent">
-              <div className="grid lg:grid-cols-2">
-                <a
-                  href={course.enrollUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "image" })}
-                  className="flex items-center justify-center p-4 sm:p-6 lg:p-8"
-                  data-testid={`academy-course-image-link-${course.id}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={course.imageUrl}
-                    alt={course.imageAlt}
-                    width={1024}
-                    height={1024}
-                    loading="lazy"
-                    className="w-full h-auto rounded-2xl shadow-2xl shadow-black/40"
-                    data-testid={`academy-course-image-${course.id}`}
-                  />
-                </a>
-
-                <div className="p-6 sm:p-10 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2 self-start rounded-full border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1.5 mb-4 text-xs font-semibold text-fuchsia-100">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Novo curso presencial · {course.format}
-                  </div>
-
-                  <h2 className="text-3xl sm:text-4xl font-bold leading-tight">{course.title}</h2>
-                  <p className="text-base sm:text-lg text-violet-200 mt-1 mb-5">{course.subtitle}</p>
-
-                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 mb-5 text-sm text-gray-100">
-                    <span className="inline-flex items-center gap-2">
-                      <CalendarDays className="w-4 h-4 text-fuchsia-300" />
-                      <strong className="font-semibold">{course.dates}</strong>
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-fuchsia-300" />
-                      <strong className="font-semibold">{course.location}</strong>
-                    </span>
-                  </div>
-
-                  <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-5">{course.summary}</p>
-
-                  <ul className="space-y-2 mb-5">
-                    {course.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm text-gray-200">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="rounded-xl border border-amber-400/30 bg-amber-500/[0.07] p-3.5 mb-5 flex items-start gap-2.5">
-                    <Gift className="w-4 h-4 text-amber-300 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-amber-100/90 leading-snug">
-                      <strong className="text-amber-200">Brindes:</strong> {course.gifts}.
-                    </p>
-                  </div>
-
-                  <p className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-400 mb-6">
-                    <GraduationCap className="w-4 h-4 text-violet-300 flex-shrink-0 mt-0.5" />
-                    <span>
-                      Coordenação científica: <strong className="text-white">{course.coordinator.name}</strong>
-                      <br />
-                      {course.coordinator.role}
-                    </span>
-                  </p>
-
-                  <a
-                    href={course.enrollUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "button" })}
-                    className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-base font-semibold px-6 py-3.5 shadow-xl shadow-fuchsia-500/20"
-                    data-testid={`academy-course-cta-${course.id}`}
-                  >
-                    Inscrever-se no {course.title}
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <p className="text-xs text-gray-500 mt-3">
-                    Inscrição e pagamento pelo Asaas, em página separada. Este curso é vendido à parte da BIA Academy online.
-                  </p>
-                  {course.ebook && (
-                    <a
-                      href={course.ebook.href}
-                      onClick={() => trackEvent("course_ebook_clicked", { course: course.id })}
-                      className="mt-5 inline-flex items-center gap-2 self-start rounded-xl border border-emerald-400/40 bg-emerald-500/[0.08] hover:bg-emerald-500/[0.15] text-emerald-100 text-sm font-semibold px-4 py-2.5"
-                      data-testid={`academy-course-ebook-link-${course.id}`}
-                    >
-                      <FileText className="w-4 h-4" />
-                      {course.ebook.label}
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-      ))}
-
       {/* ── Programa oficial ─────────────────────────────────── */}
       <section
         id="programa"
-        className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-black/30 to-transparent"
+        className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-violet-100/40 to-transparent"
         data-testid="academy-section-programa"
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">O que está incluído na sua matrícula</h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">O que está incluído na sua matrícula</h2>
+            <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
               Um pacote completo. Sem letras miúdas. Tudo o que a Quantis entrega para você sair do curso aplicando.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-violet-500/20 bg-violet-500/5 p-6 sm:p-8">
+          <div className="rounded-2xl border border-violet-900/10 bg-white/70 shadow-sm p-6 sm:p-8">
             <ul className="space-y-3">
               {[
                 "12 módulos completos de conteúdo técnico (aulas gravadas, assista no seu ritmo)",
@@ -561,8 +508,8 @@ export default function AcademyLandingPage() {
                 "White papers institucionais da Quantis (QMatrix, biotintas, etc) incluídos como material de apoio",
                 "Práticas presenciais disponíveis apenas para cursos corporativos, institucionais ou grupos fechados",
               ].map((item, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base text-gray-200">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2.5 text-sm sm:text-base text-[#352f42]">
+                  <CheckCircle2 className="w-5 h-5 text-[#2c6e7f] flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -579,8 +526,8 @@ export default function AcademyLandingPage() {
       >
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Como funciona?</h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Como funciona?</h2>
+            <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
               Aprender + aplicar no mesmo ambiente. Sem sair da BIA.
             </p>
           </div>
@@ -605,16 +552,16 @@ export default function AcademyLandingPage() {
             ].map((step) => (
               <div
                 key={step.n}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6 hover:bg-white/[0.04] transition-colors"
+                className="rounded-2xl border border-violet-900/10 bg-white/70 p-5 sm:p-6 hover:bg-white transition-colors shadow-sm"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600/30 to-fuchsia-600/20 border border-violet-500/30 flex items-center justify-center">
-                    <step.icon className="w-5 h-5 text-violet-300" />
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-200 to-[#2c6e7f]/15 border border-violet-900/10 flex items-center justify-center">
+                    <step.icon className="w-5 h-5 text-violet-700" />
                   </div>
-                  <span className="text-xs font-mono text-violet-400">Passo {step.n}</span>
+                  <span className="text-xs font-mono text-violet-700/80">Passo {step.n}</span>
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-white mb-1.5">{step.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{step.desc}</p>
+                <h3 className="text-base sm:text-lg font-semibold text-[#241f33] mb-1.5">{step.title}</h3>
+                <p className="text-sm text-[#6a6276] leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
@@ -622,52 +569,77 @@ export default function AcademyLandingPage() {
       </section>
 
       {/* ── Módulos ─────────────────────────────────────────── */}
+      {/* R52 · Ementa expandida em 4 blocos (Fundamentos → Engenharia →
+          Sistemas biológicos → Translação), usando MODULE_PHASES para
+          agrupar o array MODULES enriquecido (competencies + biaTool). */}
       <section
         id="modulos"
-        className="py-16 sm:py-20 px-4 sm:px-6 bg-black/20"
+        className="py-16 sm:py-20 px-4 sm:px-6 bg-white/50"
         data-testid="academy-section-modulos"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 mb-4 text-xs text-emerald-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#2c6e7f]/30 bg-[#2c6e7f]/[0.08] px-3 py-1.5 mb-4 text-xs text-[#1f5361] font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Todos os módulos liberados no 1º dia
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">12 módulos · 1 jornada completa</h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
-              Do fundamento ao projeto final. Assista no seu ritmo, revise quando quiser — o acesso é seu por 12 meses.
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">12 módulos · 1 jornada completa</h2>
+            <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
+              Do fundamento ao projeto final, organizados em 4 blocos. Assista no seu ritmo, revise quando quiser — o acesso é seu por 12 meses.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {MODULES.map((m) => (
-              <button
-                key={m.n}
-                onClick={() =>
-                  trackEvent("module_preview_clicked", { moduleNumber: m.n, available: m.available })
-                }
-                className={cn(
-                  "text-left rounded-xl border p-4 transition-all",
-                  m.available
-                    ? "border-violet-500/30 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/5 hover:border-violet-500/50"
-                    : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]",
-                )}
-                data-testid={`academy-module-card-${m.n}`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono text-gray-500">Módulo {m.n}</span>
-                  {m.available ? (
-                    <span className="text-[10px] font-medium text-violet-300 bg-violet-500/20 px-1.5 py-0.5 rounded">
-                      Disponível
-                    </span>
-                  ) : (
-                    <span className="text-[10px] text-gray-500">Em breve</span>
-                  )}
+          <div className="space-y-10">
+            {MODULE_PHASES.map((phase) => {
+              const [start, end] = phase.range
+              const phaseModules = MODULES.filter((m) => m.n >= start && m.n <= end)
+              return (
+                <div key={phase.phase}>
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-4 border-b border-violet-900/10 pb-2">
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-violet-700">
+                      {phase.phaseLabel}
+                    </h3>
+                    <p className="text-xs text-[#847c92]">{phase.description}</p>
+                  </div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                    {phaseModules.map((m) => (
+                      <button
+                        key={m.n}
+                        onClick={() =>
+                          trackEvent("module_preview_clicked", { moduleNumber: m.n, available: m.available })
+                        }
+                        className={cn(
+                          "text-left rounded-xl border p-4 transition-all bg-white",
+                          m.available
+                            ? "border-violet-700/20 hover:border-violet-700/40 hover:shadow-md"
+                            : "border-violet-900/10 hover:bg-violet-50",
+                        )}
+                        data-testid={`academy-module-card-${m.n}`}
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-[10px] font-mono text-[#9a93a6]">Módulo {m.n}</span>
+                          {m.available ? (
+                            <span className="text-[10px] font-medium text-violet-700 bg-violet-100 px-1.5 py-0.5 rounded">
+                              Disponível
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-[#9a93a6]">Em breve</span>
+                          )}
+                        </div>
+                        <h3 className="text-sm font-semibold text-[#241f33] mb-1 leading-tight">{m.title}</h3>
+                        <p className="text-xs text-[#6a6276] leading-snug mb-2">{m.description}</p>
+                        <p className="text-[11px] text-[#352f42] leading-snug mb-2">
+                          <strong className="text-violet-700">Competência:</strong> {m.competencies}
+                        </p>
+                        <p className="text-[10px] inline-flex items-center gap-1 text-[#1f5361] bg-[#2c6e7f]/10 rounded px-1.5 py-0.5">
+                          <Wrench className="w-3 h-3" /> {m.biaTool}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-sm font-semibold text-white mb-1 leading-tight">{m.title}</h3>
-                <p className="text-xs text-gray-400 leading-snug">{m.description}</p>
-              </button>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -680,28 +652,28 @@ export default function AcademyLandingPage() {
             data-testid="academy-section-brinde"
           >
             <div className="max-w-5xl mx-auto">
-              <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.08] via-fuchsia-500/[0.04] to-violet-500/[0.08] p-6 sm:p-10">
+              <div className="rounded-2xl border border-[#2c6e7f]/25 bg-gradient-to-br from-[#2c6e7f]/[0.06] via-violet-100/40 to-white p-6 sm:p-10 shadow-sm">
                 <div className="flex flex-col lg:flex-row gap-6 lg:gap-10 items-start">
                   {/* Badge + ícone */}
                   <div className="shrink-0">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs font-semibold mb-4">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2c6e7f]/10 border border-[#2c6e7f]/30 text-[#1f5361] text-xs font-semibold mb-4">
                       <Gift className="w-3.5 h-3.5" />
                       BRINDE · Acesso aberto, sem cadastro
                     </div>
-                    <div className="w-28 h-36 sm:w-32 sm:h-40 rounded-xl bg-gradient-to-br from-fuchsia-600/40 to-violet-700/40 border border-white/10 flex items-center justify-center shadow-xl">
-                      <FileText className="w-14 h-14 text-white/80" />
+                    <div className="w-28 h-36 sm:w-32 sm:h-40 rounded-xl bg-gradient-to-br from-violet-200 to-[#2c6e7f]/20 border border-violet-900/10 flex items-center justify-center shadow-md">
+                      <FileText className="w-14 h-14 text-violet-700/70" />
                     </div>
                   </div>
 
                   {/* Texto + CTA */}
                   <div className="flex-1 min-w-0">
-                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-tight mb-2">
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold leading-tight mb-2 text-[#201a30]">
                       {FEATURED_BRINDE.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-gray-400 mb-4">
+                    <p className="text-xs sm:text-sm text-[#847c92] mb-4">
                       {FEATURED_BRINDE.authors.join(" · ")} · {FEATURED_BRINDE.year} · {FEATURED_BRINDE.pages} páginas · {FEATURED_BRINDE.sizeMb} MB
                     </p>
-                    <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-5">
+                    <p className="text-sm sm:text-base text-[#4b4458] leading-relaxed mb-5">
                       {FEATURED_BRINDE.abstract.slice(0, 420)}{FEATURED_BRINDE.abstract.length > 420 ? "…" : ""}
                     </p>
 
@@ -710,7 +682,7 @@ export default function AcademyLandingPage() {
                       {FEATURED_BRINDE.keywords.slice(0, 6).map((kw) => (
                         <span
                           key={kw}
-                          className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-xs text-gray-300"
+                          className="px-2.5 py-1 rounded-md bg-white border border-violet-900/10 text-xs text-[#5b5468]"
                         >
                           {kw}
                         </span>
@@ -735,14 +707,14 @@ export default function AcademyLandingPage() {
                         href={ASAAS_LINK}
                         onClick={() => trackEvent("cta_asaas_clicked", { location: "brinde_section" })}
                         data-testid="academy-brinde-cta-asaas"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-fuchsia-500/40 bg-fuchsia-500/[0.08] hover:bg-fuchsia-500/[0.15] text-fuchsia-100 font-semibold text-sm transition-all"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-violet-700/30 bg-violet-700/[0.06] hover:bg-violet-700/[0.12] text-violet-800 font-semibold text-sm transition-all"
                       >
                         <GraduationCap className="w-4 h-4" />
                         Quero me inscrever no curso completo
                       </Link>
                     </div>
 
-                    <p className="mt-4 text-[11px] text-gray-500 italic leading-relaxed">
+                    <p className="mt-4 text-[11px] text-[#9a93a6] italic leading-relaxed">
                       Este white paper é um dos materiais que você estuda na biblioteca da Academy.
                       Material técnico produzido por {FEATURED_BRINDE.authors.join(" & ")}, publicado pela Quantis Biotechnology.
                     </p>
@@ -753,23 +725,25 @@ export default function AcademyLandingPage() {
           </section>
       )}
 
-      {/* ── E-books exclusivos para alunos BIA Academy (R13.15.2) ── */}
+      {/* ── Biblioteca: e-books exclusivos para alunos BIA Academy (R13.15.2) ── */}
+      {/* R52 · Reorganizada como parte da "editorial library", usando as capas reais já existentes. */}
       {STUDENT_ONLY_EBOOKS.length > 0 && (
         <section
           id="ebooks"
-          className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-transparent via-violet-950/20 to-transparent"
+          className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-transparent via-violet-100/30 to-transparent"
           data-testid="academy-section-ebooks"
         >
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-700/70 mb-3">Biblioteca Academy</p>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-500/30 text-amber-800 text-xs font-semibold mb-4">
                 <Award className="w-3.5 h-3.5" /> Brindes exclusivos da matrícula
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">
                 E-books técnicos — exclusivos para alunos
               </h2>
-              <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
-                Guias ricamente ilustrados por aplicação clínica, com conteúdo denso de 50+ páginas, imagens originais da Quantis e figuras reais da literatura CC-BY. <strong className="text-violet-300">Liberados automaticamente para quem se matricula na BIA Academy.</strong>
+              <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
+                Guias ricamente ilustrados por aplicação clínica, com conteúdo denso de 50+ páginas, imagens originais da Quantis e figuras reais da literatura CC-BY. <strong className="text-violet-700">Liberados automaticamente para quem se matricula na BIA Academy.</strong>
               </p>
             </div>
 
@@ -777,11 +751,11 @@ export default function AcademyLandingPage() {
               {STUDENT_ONLY_EBOOKS.map((eb) => (
                 <article
                   key={eb.id}
-                  className="group relative rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-950/40 to-slate-950/40 overflow-hidden hover:border-violet-400/50 transition-colors"
+                  className="group relative rounded-2xl border border-violet-900/10 bg-white overflow-hidden hover:border-violet-700/30 hover:shadow-lg transition-all"
                   data-testid={`ebook-card-${eb.id}`}
                 >
                   {eb.coverUrl && (
-                    <div className="relative aspect-[3/4] overflow-hidden bg-slate-900">
+                    <div className="relative aspect-[3/4] overflow-hidden bg-violet-50">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={eb.coverUrl}
@@ -789,39 +763,39 @@ export default function AcademyLandingPage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       {/* Badge "Exclusivo alunos" sobreposto */}
-                      <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/90 text-black text-xs font-bold uppercase tracking-wide shadow-lg backdrop-blur-sm">
+                      <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-400 text-[#241f33] text-xs font-bold uppercase tracking-wide shadow-lg">
                         <span>🔒</span> Exclusivo alunos
                       </div>
                     </div>
                   )}
                   <div className="p-6 sm:p-7">
                     <div className="flex items-center gap-2 mb-3 text-xs">
-                      <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 font-semibold uppercase tracking-wide">
+                      <span className="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-500/30 text-amber-800 font-semibold uppercase tracking-wide">
                         E-book
                       </span>
-                      <span className="text-gray-500">·</span>
-                      <span className="text-violet-300">{eb.category}</span>
+                      <span className="text-[#9a93a6]">·</span>
+                      <span className="text-violet-700">{eb.category}</span>
                     </div>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-1 leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-bold mb-1 leading-tight text-[#201a30]">
                       {eb.title}
                     </h3>
                     {eb.subtitle && (
-                      <p className="text-sm text-gray-400 italic mb-3">{eb.subtitle}</p>
+                      <p className="text-sm text-[#847c92] italic mb-3">{eb.subtitle}</p>
                     )}
-                    <p className="text-xs text-gray-500 mb-4">
+                    <p className="text-xs text-[#9a93a6] mb-4">
                       {eb.year} · {eb.pages} páginas · {eb.sizeMb} MB · PDF A4
                     </p>
                     {eb.audience && (
-                      <div className="rounded-lg bg-violet-500/5 border border-violet-500/20 p-3 mb-4">
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-400 mb-1">
+                      <div className="rounded-lg bg-violet-50 border border-violet-900/10 p-3 mb-4">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-700 mb-1">
                           Para quem é
                         </div>
-                        <p className="text-xs text-gray-300 leading-relaxed">
+                        <p className="text-xs text-[#4b4458] leading-relaxed">
                           {eb.audience}
                         </p>
                       </div>
                     )}
-                    <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                    <p className="text-sm text-[#4b4458] leading-relaxed mb-4">
                       {eb.abstract.slice(0, 280)}
                       {eb.abstract.length > 280 ? "…" : ""}
                     </p>
@@ -829,7 +803,7 @@ export default function AcademyLandingPage() {
                       {eb.keywords.slice(0, 6).map((kw) => (
                         <span
                           key={kw}
-                          className="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-gray-400"
+                          className="px-2 py-0.5 rounded-md bg-violet-50 border border-violet-900/10 text-[10px] text-[#6a6276]"
                         >
                           {kw}
                         </span>
@@ -838,11 +812,11 @@ export default function AcademyLandingPage() {
 
                     {/* ── Gate: 2 CTAs — matricular OU já sou aluno ── */}
                     <div
-                      className="rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-violet-500/5 p-4 space-y-3"
+                      className="rounded-xl border border-amber-500/30 bg-gradient-to-br from-amber-400/10 to-violet-100/40 p-4 space-y-3"
                       data-testid={`ebook-gate-${eb.id}`}
                     >
-                      <p className="text-sm text-amber-200/90 leading-snug">
-                        <span className="font-semibold text-amber-200">
+                      <p className="text-sm text-amber-900/90 leading-snug">
+                        <span className="font-semibold text-amber-800">
                           Este e-book é um brinde da matrícula.
                         </span>{" "}
                         Faça parte da BIA Academy e desbloqueie este e os próximos lançamentos.
@@ -855,7 +829,7 @@ export default function AcademyLandingPage() {
                           onClick={() =>
                             trackEvent("ebook_gate_enroll_clicked", { id: eb.id })
                           }
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-semibold text-sm transition-all shadow-lg shadow-amber-500/20"
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-[#241f33] font-semibold text-sm transition-all shadow-md"
                           data-testid={`ebook-cta-enroll-${eb.id}`}
                         >
                           Matricular e desbloquear <ArrowRight className="w-4 h-4" />
@@ -865,7 +839,7 @@ export default function AcademyLandingPage() {
                           onClick={() =>
                             trackEvent("ebook_gate_login_clicked", { id: eb.id })
                           }
-                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-violet-400/40 text-violet-200 hover:bg-violet-500/10 font-medium text-sm transition-colors"
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-violet-700/30 text-violet-800 hover:bg-violet-50 font-medium text-sm transition-colors"
                           data-testid={`ebook-cta-login-${eb.id}`}
                         >
                           Já sou aluno · Baixar
@@ -873,7 +847,7 @@ export default function AcademyLandingPage() {
                       </div>
                     </div>
 
-                    <p className="text-[10px] text-gray-500 mt-4 italic leading-relaxed">
+                    <p className="text-[10px] text-[#9a93a6] mt-4 italic leading-relaxed">
                       {eb.citation}
                     </p>
                   </div>
@@ -881,7 +855,7 @@ export default function AcademyLandingPage() {
               ))}
             </div>
 
-            <p className="text-xs text-gray-500 text-center mt-8 italic">
+            <p className="text-xs text-[#9a93a6] text-center mt-8 italic">
               Mais e-books em produção · Próximos: Biofabricação em Odontologia, em Dermatologia, em Oncologia.
             </p>
           </div>
@@ -897,11 +871,11 @@ export default function AcademyLandingPage() {
         >
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-200 text-xs font-semibold mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2c6e7f]/10 border border-[#2c6e7f]/30 text-[#1f5361] text-xs font-semibold mb-4">
                 <Gift className="w-3.5 h-3.5" /> E-book gratuito
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3">Materiais gratuitos</h2>
-              <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Materiais gratuitos</h2>
+              <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
                 Preencha um formulário rápido e o download do PDF começa em seguida.
               </p>
             </div>
@@ -910,7 +884,7 @@ export default function AcademyLandingPage() {
               {FEATURED_EBOOKS.map((eb) => (
                 <article
                   key={eb.id}
-                  className="overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/[0.06] via-violet-500/[0.04] to-transparent"
+                  className="overflow-hidden rounded-2xl border border-[#2c6e7f]/20 bg-white shadow-sm"
                   data-testid={`ebook-open-card-${eb.id}`}
                 >
                   <div className="grid md:grid-cols-[280px_1fr]">
@@ -927,23 +901,23 @@ export default function AcademyLandingPage() {
                     )}
                     <div className="p-6 sm:p-8">
                       <div className="flex flex-wrap items-center gap-2 mb-3 text-xs">
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-semibold uppercase tracking-wide">
+                        <span className="px-2 py-0.5 rounded-full bg-[#2c6e7f]/10 border border-[#2c6e7f]/30 text-[#1f5361] font-semibold uppercase tracking-wide">
                           E-book
                         </span>
-                        <span className="text-violet-300">{eb.category}</span>
+                        <span className="text-violet-700">{eb.category}</span>
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold leading-tight mb-1">{eb.title}</h3>
-                      {eb.subtitle && <p className="text-sm text-gray-400 italic mb-3">{eb.subtitle}</p>}
-                      <p className="text-xs text-gray-500 mb-4">
+                      <h3 className="text-xl sm:text-2xl font-bold leading-tight mb-1 text-[#201a30]">{eb.title}</h3>
+                      {eb.subtitle && <p className="text-sm text-[#847c92] italic mb-3">{eb.subtitle}</p>}
+                      <p className="text-xs text-[#9a93a6] mb-4">
                         {eb.authors.join(" · ")} · {eb.pages} páginas · {eb.sizeMb} MB · PDF
                       </p>
-                      <p className="text-sm text-gray-300 leading-relaxed mb-4">
+                      <p className="text-sm text-[#4b4458] leading-relaxed mb-4">
                         {eb.abstract.slice(0, 330)}
                         {eb.abstract.length > 330 ? "…" : ""}
                       </p>
                       {eb.audience && (
-                        <p className="text-xs text-gray-400 leading-relaxed mb-5">
-                          <strong className="text-gray-200">Para quem é:</strong> {eb.audience}.
+                        <p className="text-xs text-[#6a6276] leading-relaxed mb-5">
+                          <strong className="text-[#352f42]">Para quem é:</strong> {eb.audience}.
                         </p>
                       )}
                       <BrindeDownloadGate
@@ -959,7 +933,7 @@ export default function AcademyLandingPage() {
                           trackEvent("ebook_download_clicked", { id: eb.id })
                         }
                       />
-                      <p className="text-[11px] text-gray-500 mt-3">
+                      <p className="text-[11px] text-[#9a93a6] mt-3">
                         {eb.requiresPhone
                           ? "Para liberar o download, informe nome, celular, e-mail e empresa."
                           : "Para liberar o download, informe nome, e-mail e instituição."}{" "}
@@ -974,7 +948,138 @@ export default function AcademyLandingPage() {
         </section>
       )}
 
+      {/* ── R50/R52 · Formações especializadas (Beyond Collagen) ──────
+          Movido para fora do fluxo principal da Academy, conforme pedido:
+          própria seção, entre a biblioteca e "Para quem é?". ── */}
+      {PRESENTIAL_COURSES.length > 0 && (
+        <section
+          className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-b from-violet-100/40 via-white to-transparent"
+          data-testid="academy-section-formacoes-especializadas"
+        >
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-700/70 mb-3">
+                Fora do fluxo online · turmas presenciais
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Formações especializadas</h2>
+              <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
+                Cursos presenciais e in-company com inscrição e pagamento próprios, vendidos à parte da BIA Academy online.
+              </p>
+            </div>
+
+            {PRESENTIAL_COURSES.map((course) => (
+              <section
+                key={course.id}
+                id={course.id}
+                className="pb-4"
+                data-testid={`academy-section-course-${course.id}`}
+              >
+                <article className="overflow-hidden rounded-3xl border border-violet-900/10 bg-white shadow-lg shadow-violet-900/5">
+                  <div className="grid lg:grid-cols-2">
+                    <a
+                      href={course.enrollUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "image" })}
+                      className="flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-violet-50/50"
+                      data-testid={`academy-course-image-link-${course.id}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={course.imageUrl}
+                        alt={course.imageAlt}
+                        width={1024}
+                        height={1024}
+                        loading="lazy"
+                        className="w-full h-auto rounded-2xl shadow-xl"
+                        data-testid={`academy-course-image-${course.id}`}
+                      />
+                    </a>
+
+                    <div className="p-6 sm:p-10 flex flex-col justify-center">
+                      <div className="inline-flex items-center gap-2 self-start rounded-full border border-violet-700/30 bg-violet-700/[0.07] px-3 py-1.5 mb-4 text-xs font-semibold text-violet-800">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Novo curso presencial · {course.format}
+                      </div>
+
+                      <h2 className="text-3xl sm:text-4xl font-bold leading-tight text-[#201a30]">{course.title}</h2>
+                      <p className="text-base sm:text-lg text-violet-700 mt-1 mb-5">{course.subtitle}</p>
+
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-6 gap-y-2 mb-5 text-sm text-[#352f42]">
+                        <span className="inline-flex items-center gap-2">
+                          <CalendarDays className="w-4 h-4 text-violet-600" />
+                          <strong className="font-semibold">{course.dates}</strong>
+                        </span>
+                        <span className="inline-flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-violet-600" />
+                          <strong className="font-semibold">{course.location}</strong>
+                        </span>
+                      </div>
+
+                      <p className="text-sm sm:text-base text-[#4b4458] leading-relaxed mb-5">{course.summary}</p>
+
+                      <ul className="space-y-2 mb-5">
+                        {course.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2.5 text-sm text-[#352f42]">
+                            <CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0 mt-0.5" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="rounded-xl border border-amber-500/30 bg-amber-400/[0.08] p-3.5 mb-5 flex items-start gap-2.5">
+                        <Gift className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-amber-900/90 leading-snug">
+                          <strong className="text-amber-800">Brindes:</strong> {course.gifts}.
+                        </p>
+                      </div>
+
+                      <p className="flex items-start gap-2.5 text-xs sm:text-sm text-[#6a6276] mb-6">
+                        <GraduationCap className="w-4 h-4 text-violet-600 flex-shrink-0 mt-0.5" />
+                        <span>
+                          Coordenação científica: <strong className="text-[#241f33]">{course.coordinator.name}</strong>
+                          <br />
+                          {course.coordinator.role}
+                        </span>
+                      </p>
+
+                      <a
+                        href={course.enrollUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent("course_enroll_clicked", { course: course.id, location: "button" })}
+                        className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-violet-700 to-[#2c6e7f] hover:from-violet-600 hover:to-[#366f80] text-white text-base font-semibold px-6 py-3.5 shadow-xl shadow-violet-900/15"
+                        data-testid={`academy-course-cta-${course.id}`}
+                      >
+                        Inscrever-se no {course.title}
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                      <p className="text-xs text-[#9a93a6] mt-3">
+                        Inscrição e pagamento pelo Asaas, em página separada. Este curso é vendido à parte da BIA Academy online.
+                      </p>
+                      {course.ebook && (
+                        <a
+                          href={course.ebook.href}
+                          onClick={() => trackEvent("course_ebook_clicked", { course: course.id })}
+                          className="mt-5 inline-flex items-center gap-2 self-start rounded-xl border border-[#2c6e7f]/40 bg-[#2c6e7f]/[0.08] hover:bg-[#2c6e7f]/[0.15] text-[#1f5361] text-sm font-semibold px-4 py-2.5"
+                          data-testid={`academy-course-ebook-link-${course.id}`}
+                        >
+                          <FileText className="w-4 h-4" />
+                          {course.ebook.label}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </section>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ── Para quem é? ────────────────────────────────────── */}
+      {/* R52 · Expandida com PERSONAS dedicadas (professores, pós-doc, P&D)
+          além dos chips de área de atuação já existentes (AUDIENCES). */}
       <section
         id="publico"
         className="py-16 sm:py-20 px-4 sm:px-6"
@@ -982,40 +1087,123 @@ export default function AcademyLandingPage() {
       >
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Para quem é?</h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Para quem é?</h2>
+            <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
               Profissionais e pesquisadores das áreas de:
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-12">
             {AUDIENCES.map((a) => (
               <div
                 key={a.label}
-                className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-center"
+                className="rounded-xl border border-violet-900/10 bg-white/70 p-4 text-center"
               >
-                <a.icon className="w-6 h-6 text-violet-300 mx-auto mb-2" />
-                <span className="text-xs sm:text-sm text-gray-200">{a.label}</span>
+                <a.icon className="w-6 h-6 text-violet-700 mx-auto mb-2" />
+                <span className="text-xs sm:text-sm text-[#352f42]">{a.label}</span>
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-gray-500 text-center mt-6">
+          <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+            {PERSONAS.map((p) => (
+              <div
+                key={p.title}
+                className="rounded-2xl border border-violet-900/10 bg-white p-6 shadow-sm"
+                data-testid={`academy-persona-${p.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-200 to-[#2c6e7f]/15 border border-violet-900/10 flex items-center justify-center mb-3">
+                  <p.icon className="w-5 h-5 text-violet-700" />
+                </div>
+                <h3 className="text-base font-semibold text-[#241f33] mb-2">{p.title}</h3>
+                <p className="text-sm text-[#6a6276] leading-relaxed">{p.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-xs text-[#9a93a6] text-center mt-8">
             Do iniciante ao pesquisador experiente — o acesso é individual e o ritmo é seu.
           </p>
+        </div>
+      </section>
+
+      {/* ── BIA Academy for Universities & Research Centers ──── */}
+      {/* R52 · Nova seção institucional com CTA de proposta via WhatsApp,
+          reaproveitando o canal comercial já existente (WHATSAPP_LINK). */}
+      <section
+        className="py-16 sm:py-20 px-4 sm:px-6 bg-gradient-to-br from-violet-900 via-[#352a57] to-[#1f3a42]"
+        data-testid="academy-section-universities"
+      >
+        <div className="max-w-5xl mx-auto">
+          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-200/80 mb-3">
+                Parcerias institucionais
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-white">
+                BIA Academy for Universities &amp; Research Centers
+              </h2>
+              <p className="text-sm sm:text-base text-violet-100/90 leading-relaxed mb-5">
+                Leve a trilha de biofabricação da BIA Academy e a plataforma de IA científica da Quantis
+                para a sua instituição — disciplinas de graduação e pós-graduação, grupos de pesquisa e
+                núcleos de inovação. Propomos um modelo de parceria sob medida: licenciamento por turma,
+                acesso multiusuário à plataforma BIA e suporte científico direto da equipe Quantis.
+              </p>
+              <ul className="space-y-2 mb-6 text-sm text-violet-50/90">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300 flex-shrink-0 mt-0.5" />
+                  <span>Licenciamento por turma ou departamento, com acesso multiusuário à plataforma BIA</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300 flex-shrink-0 mt-0.5" />
+                  <span>Trilha curricular adaptável à disciplina ou linha de pesquisa da instituição</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-300 flex-shrink-0 mt-0.5" />
+                  <span>Suporte científico direto do time Quantis Biotechnology</span>
+                </li>
+              </ul>
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("cta_whatsapp_clicked", { location: "universities_section" })}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-violet-50 text-[#241f33] text-base font-semibold px-6 py-3.5 shadow-xl"
+                data-testid="academy-cta-whatsapp-universities"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Solicitar proposta para minha instituição
+              </a>
+            </div>
+            <div className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center">
+                  <Building2 className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-xs font-medium text-violet-100 uppercase tracking-wide">
+                  Para quem é esta parceria
+                </span>
+              </div>
+              <ul className="space-y-3 text-sm text-violet-50/90">
+                <li className="flex items-start gap-2.5"><GraduationCap className="w-4 h-4 text-violet-200 flex-shrink-0 mt-0.5" /><span>Universidades e centros de pesquisa em ciências biológicas e da saúde</span></li>
+                <li className="flex items-start gap-2.5"><Users className="w-4 h-4 text-violet-200 flex-shrink-0 mt-0.5" /><span>Programas de pós-graduação e grupos de pesquisa em biomateriais e engenharia tecidual</span></li>
+                <li className="flex items-start gap-2.5"><Building2 className="w-4 h-4 text-violet-200 flex-shrink-0 mt-0.5" /><span>Núcleos de inovação e laboratórios multiusuário</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* ── Investimento ────────────────────────────────────── */}
       <section
         id="investimento"
-        className="py-16 sm:py-20 px-4 sm:px-6 bg-black/30"
+        className="py-16 sm:py-20 px-4 sm:px-6 bg-white/60"
         data-testid="academy-section-investimento"
       >
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Investimento</h2>
-            <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Investimento</h2>
+            <p className="text-sm sm:text-base text-[#6a6276] max-w-2xl mx-auto">
               {isBlackFridayActive() ? "Nesta Black Friday o curso vem com a plataforma BIA inteira. Depois, voltam a ser vendidos separados." : "Duas modalidades. Escolha a que faz sentido para você."}
             </p>
           </div>
@@ -1024,90 +1212,90 @@ export default function AcademyLandingPage() {
 
           <div className={cn("grid md:grid-cols-2 gap-4 sm:gap-6", isBlackFridayActive() && "opacity-80")}>
             {/* Card Online */}
-            <div className="rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/5 p-6 sm:p-8 flex flex-col">
+            <div className="rounded-2xl border border-violet-700/25 bg-white p-6 sm:p-8 flex flex-col shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-                  <GraduationCap className="w-5 h-5 text-violet-300" />
+                <div className="w-10 h-10 rounded-xl bg-violet-100 border border-violet-700/20 flex items-center justify-center">
+                  <GraduationCap className="w-5 h-5 text-violet-700" />
                 </div>
-                <span className="text-xs font-medium text-violet-300 uppercase tracking-wide">
+                <span className="text-xs font-medium text-violet-700 uppercase tracking-wide">
                   Curso online individual
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1">BIA Academy · Online</h3>
-              <p className="text-xs text-gray-500 mb-4">{isBlackFridayActive() ? "Preço normal fora da Black Friday · pagamento único, 12 meses" : "Com plataforma BIA integrada"}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#201a30] mb-1">BIA Academy · Online</h3>
+              <p className="text-xs text-[#9a93a6] mb-4">{isBlackFridayActive() ? "Preço normal fora da Black Friday · pagamento único, 12 meses" : "Com plataforma BIA integrada"}</p>
 
               {/* Bloco de preço destacado */}
               <div
                 data-testid="academy-price-block"
-                className="rounded-xl bg-black/30 border border-violet-500/20 px-4 py-3 mb-5"
+                className="rounded-xl bg-violet-50 border border-violet-700/15 px-4 py-3 mb-5"
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-bold text-[#201a30] tracking-tight">
                     {PRICE_BRL_FORMATTED}
                   </span>
-                  <span className="text-xs text-gray-400">à vista</span>
+                  <span className="text-xs text-[#847c92]">à vista</span>
                 </div>
-                <p className="text-[11px] text-gray-400 mt-1">
-                  ou até <span className="font-semibold text-violet-300">{PRICE_INSTALLMENTS}x de {PRICE_PER_INSTALLMENT}</span> no cartão
+                <p className="text-[11px] text-[#847c92] mt-1">
+                  ou até <span className="font-semibold text-violet-700">{PRICE_INSTALLMENTS}x de {PRICE_PER_INSTALLMENT}</span> no cartão
                 </p>
               </div>
 
-              <ul className="space-y-2 mb-6 text-sm text-gray-300">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span><strong className="text-white">Todos os 12 módulos</strong> liberados no 1º dia</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span><strong className="text-white">12 meses</strong> de acesso completo</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span>3 encontros ao vivo com a Dra. Kamila</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span>Plataforma BIA integrada (12 meses · 300 créditos/mês)</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span>Biblioteca com 65+ artigos e white papers</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span>Certificado final de conclusão verificável</span></li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" /><span><strong className="text-white">7 dias de garantia</strong> incondicional</span></li>
+              <ul className="space-y-2 mb-6 text-sm text-[#352f42]">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span><strong className="text-[#241f33]">Todos os 12 módulos</strong> liberados no 1º dia</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span><strong className="text-[#241f33]">12 meses</strong> de acesso completo</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span>3 encontros ao vivo com a Dra. Kamila</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span>Plataforma BIA integrada (12 meses · 300 créditos/mês)</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span>Biblioteca com 65+ artigos e white papers</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span>Certificado final de conclusão verificável</span></li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" /><span><strong className="text-[#241f33]">7 dias de garantia</strong> incondicional</span></li>
               </ul>
               <a
                 href={ASAAS_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("cta_asaas_clicked", { location: "pricing" })}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-base font-semibold px-6 py-3.5 shadow-lg shadow-violet-500/20"
+                className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-[#2c6e7f] hover:from-violet-600 hover:to-[#366f80] text-white text-base font-semibold px-6 py-3.5 shadow-lg shadow-violet-900/15"
                 data-testid="academy-cta-asaas-pricing"
               >
                 Inscreva-se agora
                 <ArrowRight className="w-4 h-4" />
               </a>
-              <p className="text-[11px] text-gray-500 mt-3 text-center">
+              <p className="text-[11px] text-[#9a93a6] mt-3 text-center">
                 Pagamento seguro via Asaas · Boleto, Pix ou cartão
               </p>
             </div>
 
             {/* Card Corporativo */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 flex flex-col">
+            <div className="rounded-2xl border border-violet-900/10 bg-white/70 p-6 sm:p-8 flex flex-col">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-                  <Building2 className="w-5 h-5 text-emerald-300" />
+                <div className="w-10 h-10 rounded-xl bg-[#2c6e7f]/15 border border-[#2c6e7f]/30 flex items-center justify-center">
+                  <Building2 className="w-5 h-5 text-[#1f5361]" />
                 </div>
-                <span className="text-xs font-medium text-emerald-300 uppercase tracking-wide">
+                <span className="text-xs font-medium text-[#1f5361] uppercase tracking-wide">
                   Corporativo / institucional
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#201a30] mb-3">
                 Turma fechada / in-company
               </h3>
-              <ul className="space-y-2 mb-6 text-sm text-gray-300">
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />Formação in-company</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />Turma no laboratório Quantis</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />Práticas presenciais incluídas</li>
-                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />Parceria com universidade / centro</li>
+              <ul className="space-y-2 mb-6 text-sm text-[#352f42]">
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" />Formação in-company</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" />Turma no laboratório Quantis</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" />Práticas presenciais incluídas</li>
+                <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2c6e7f] flex-shrink-0" />Parceria com universidade / centro</li>
               </ul>
               <a
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("cta_whatsapp_clicked", { location: "pricing" })}
-                className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-base font-semibold px-6 py-3.5"
+                className="mt-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#2c6e7f] hover:bg-[#245d6c] text-white text-base font-semibold px-6 py-3.5"
                 data-testid="academy-cta-whatsapp-pricing"
               >
                 <MessageCircle className="w-4 h-4" />
                 Falar com o time comercial
               </a>
-              <p className="text-[11px] text-gray-500 mt-3 text-center">
+              <p className="text-[11px] text-[#9a93a6] mt-3 text-center">
                 Resposta pelo WhatsApp em até 1 dia útil
               </p>
             </div>
@@ -1123,7 +1311,7 @@ export default function AcademyLandingPage() {
       >
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Perguntas frequentes</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 text-[#201a30]">Perguntas frequentes</h2>
           </div>
 
           <div className="space-y-2">
@@ -1132,7 +1320,7 @@ export default function AcademyLandingPage() {
               return (
                 <div
                   key={i}
-                  className="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden"
+                  className="rounded-xl border border-violet-900/10 bg-white overflow-hidden"
                 >
                   <button
                     onClick={() => {
@@ -1140,20 +1328,20 @@ export default function AcademyLandingPage() {
                       setOpenFaq(next)
                       if (next !== null) trackEvent("faq_expanded", { question: item.q })
                     }}
-                    className="w-full flex items-center justify-between text-left px-4 sm:px-5 py-3.5 hover:bg-white/[0.03] transition-colors"
+                    className="w-full flex items-center justify-between text-left px-4 sm:px-5 py-3.5 hover:bg-violet-50/60 transition-colors"
                     data-testid={`academy-faq-toggle-${i}`}
                   >
-                    <span className="text-sm sm:text-base font-medium text-white pr-3">
+                    <span className="text-sm sm:text-base font-medium text-[#241f33] pr-3">
                       {item.q}
                     </span>
                     {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                      <ChevronUp className="w-4 h-4 text-[#847c92] flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                      <ChevronDown className="w-4 h-4 text-[#847c92] flex-shrink-0" />
                     )}
                   </button>
                   {isOpen && (
-                    <div className="px-4 sm:px-5 pb-4 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                    <div className="px-4 sm:px-5 pb-4 text-sm text-[#4b4458] leading-relaxed border-t border-violet-900/10 pt-3">
                       {item.a}
                     </div>
                   )}
@@ -1167,12 +1355,12 @@ export default function AcademyLandingPage() {
       {/* ── CTA final ───────────────────────────────────────── */}
       <section className="py-16 sm:py-20 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-            Pronto para sair da teoria e <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">colocar a mão na massa</span>?
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[#201a30]">
+            Pronto para sair da teoria e <span className="bg-gradient-to-r from-violet-700 to-[#2c6e7f] bg-clip-text text-transparent">colocar a mão na massa</span>?
           </h2>
-          <p className="text-sm sm:text-base text-gray-300 mb-6 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#4b4458] mb-6 leading-relaxed">
             Inscreva-se agora e, em até 24h, você já estará dentro da plataforma com
-            os <strong className="text-white">12 módulos liberados</strong>, a BIA pronta para formular
+            os <strong className="text-[#241f33]">12 módulos liberados</strong>, a BIA pronta para formular
             sua primeira biotinta e o calendário dos encontros ao vivo com a Dra. Kamila.
           </p>
 
@@ -1183,7 +1371,7 @@ export default function AcademyLandingPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_asaas_clicked", { location: "footer_cta" })}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-base font-semibold px-8 py-4 shadow-xl shadow-violet-500/25 w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-700 to-[#2c6e7f] hover:from-violet-600 hover:to-[#366f80] text-white text-base font-semibold px-8 py-4 shadow-xl shadow-violet-900/15 w-full sm:w-auto"
               data-testid="academy-cta-asaas-footer"
             >
               Inscreva-se no curso online
@@ -1192,29 +1380,29 @@ export default function AcademyLandingPage() {
             <Link
               href="/auth/login?callbackUrl=/academy/dashboard"
               onClick={() => trackEvent("cta_login_clicked", { location: "footer_cta" })}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-500/30 hover:border-violet-500/60 hover:bg-violet-500/10 text-violet-200 hover:text-white text-base font-semibold px-8 py-4 w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-violet-700/30 hover:border-violet-700/50 hover:bg-violet-50 text-violet-800 hover:text-violet-950 text-base font-semibold px-8 py-4 w-full sm:w-auto"
               data-testid="academy-cta-login-footer"
             >
               Já sou aluno · Entrar
             </Link>
           </div>
 
-          <p className="text-[11px] text-gray-500 mt-4">
+          <p className="text-[11px] text-[#9a93a6] mt-4">
             Já pagou pelo Asaas? Faça login com o email que usou na inscrição.
           </p>
         </div>
       </section>
 
       {/* ── Footer ──────────────────────────────────────────── */}
-      <footer className="border-t border-white/5 py-8 px-4 sm:px-6">
+      <footer className="border-t border-violet-900/10 py-8 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-[#9a93a6]">
             © 2026 Quantis Biotechnology · BIA Academy
           </div>
-          <div className="flex items-center gap-4 text-xs text-gray-500">
-            <Link href="/privacy" className="hover:text-white">Privacidade</Link>
-            <Link href="/terms" className="hover:text-white">Termos</Link>
-            <Link href="/" className="hover:text-white">BIA (plataforma)</Link>
+          <div className="flex items-center gap-4 text-xs text-[#9a93a6]">
+            <Link href="/privacy" className="hover:text-violet-800">Privacidade</Link>
+            <Link href="/terms" className="hover:text-violet-800">Termos</Link>
+            <Link href="/" className="hover:text-violet-800">BIA (plataforma)</Link>
           </div>
         </div>
       </footer>

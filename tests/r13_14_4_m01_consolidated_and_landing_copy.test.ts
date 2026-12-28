@@ -112,8 +112,8 @@ describe("R13.14.4 · landing /academy · copy vendedora", () => {
     expect(src).toMatch(/Todos os 12 m[óo]dulos.*dispon[íi]veis/i)
   })
 
-  it("Hero: headline 'bioimprima o seu primeiro tecido em 12 semanas'", () => {
-    expect(src).toMatch(/bioimprima.*primeiro tecido/i)
+  it("Hero: headline 'desenvolva projetos de biofabricação' (R52: trocada a promessa de 'bioimprimir em 12 semanas')", () => {
+    expect(src).toMatch(/desenvolva projetos de biofabrica[çc][ãa]o/i)
   })
 
   it("Hero: CTA primário 'Garantir minha vaga'", () => {
