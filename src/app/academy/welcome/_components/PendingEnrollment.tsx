@@ -19,6 +19,8 @@ import {
   GraduationCap, Clock,
 } from "lucide-react"
 
+import { academyCheckoutLink } from "@/lib/promo/academy-discount"
+
 const ASAAS_LINK = "https://www.asaas.com/c/iu7ym1dp93cei9zk"
 const WHATSAPP_LINK = "https://wa.me/11968632231"
 
@@ -100,7 +102,7 @@ export function PendingEnrollment({
 
           <div className="space-y-2">
             <a
-              href={ASAAS_LINK}
+              href={academyCheckoutLink(ASAAS_LINK)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("cta_asaas_clicked", { location: "pending", state })}

@@ -4,6 +4,7 @@ import {
   ArrowRight, Brain, Microscope, Zap, CheckCircle2, Star, GraduationCap, ChevronRight,
   Atom, Printer, PenTool, BookMarked, ShieldCheck, MessageSquare,
 } from "lucide-react"
+import { academyCheckoutLink } from "@/lib/promo/academy-discount"
 import { FloatingThemeLocale } from "@/components/ui/FloatingThemeLocale"
 import {
   PrinterScene, StirrerScene, ScaffoldCellsScene, SpheroidsScene, PrintTake, MaterialsTake, BiaOsDiagram, SpheroidStage,
@@ -281,7 +282,7 @@ export default function HomePage() {
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
-                    href={isBlackFridayActive() ? "/academy#investimento" : "https://www.asaas.com/c/iu7ym1dp93cei9zk"}
+                    href={isBlackFridayActive() ? "/academy#investimento" : academyCheckoutLink("https://www.asaas.com/c/iu7ym1dp93cei9zk")}
                     target={isBlackFridayActive() ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     data-testid="home-academy-cta-asaas"
